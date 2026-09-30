@@ -20,7 +20,6 @@ include "./workspaces.kdl"
 // 3. Visual Effects & Theming
 // --------------------------------------------
 include "./blur.kdl"
-include "./noctalia.kdl"
 include "./animations.kdl"
 
 // --------------------------------------------
@@ -67,13 +66,25 @@ cursor {
 // Layer Rules (Noctalia Integration)
 // ============================================
 layer-rule {
-    // Overview backdrop placement
-    match namespace="^noctalia-overview*"
+    // Noctalia v5 overview backdrop placement
+    match namespace="^noctalia-backdrop"
     place-within-backdrop true
-    
-    // Blur effects for Noctalia components (no xray for better aesthetics)
-    match namespace="^noctalia-(background|launcher-overlay|dock)-.*$"
+}
+
+// Noctalia публикует blur regions через ext-background-effects.
+// Отключаем xray, чтобы прозрачные поверхности размывали содержимое за ними.
+layer-rule {
+    match namespace=r#"^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$"#
     background-effect {
+        xray false
+    }
+}
+
+// Window switcher использует самостоятельный fullscreen layer surface.
+layer-rule {
+    match namespace="^noctalia-window-switcher$"
+    background-effect {
+        blur true
         xray false
     }
 }
@@ -93,3 +104,5 @@ gestures {
         // Currently unused - add corner actions here if needed
     }
 }
+
+include "noctalia.kdl"

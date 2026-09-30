@@ -1,0 +1,122 @@
+# Noctalia v5.0.0-beta.9 — базовый профиль ASUS ExpertBook B5402.
+# Этот файл рассчитан на Niri, NetworkManager+iwd и PipeWire+WirePlumber.
+# Runtime-state из ~/.local/state/noctalia/ намеренно не хранится рядом с ним.
+
+[shell]
+font_family                         = "Inter"
+time_format                         = "{:%H:%M}"
+offline_mode                        = false
+telemetry_enabled                   = false
+polkit_agent                        = false
+niri_overview_type_to_launch_enabled = false
+clipboard_enabled                   = true
+clipboard_history_max_entries       = 100
+clipboard_keep_from_closed_apps     = false
+
+# Не применять шаблоны приложений и community-каталоги без отдельного решения.
+[theme]
+mode            = "dark"
+source          = "builtin"
+builtin         = "Ayu"
+pure_black_dark = false
+
+[theme.templates]
+enable_builtin_templates   = false
+enable_community_templates = false
+
+[wallpaper]
+enabled               = true
+directory             = "/home/vladimir/myGit-repositories/wallpaper"
+fill_mode             = "crop"
+transition            = ["fade", "disc", "stripes", "wipe", "honeycomb"]
+transition_duration   = 1500
+edge_smoothness       = 0.05
+transition_on_startup = false
+
+[wallpaper.automation]
+enabled          = false
+interval_seconds = 300
+order            = "alphabetical"
+recursive        = true
+
+# Niri помещает этот слой в backdrop overview через отдельное layer-rule.
+[backdrop]
+enabled        = true
+blur_intensity = 0.4
+tint_intensity = 0.6
+
+[notification]
+enable_daemon          = true
+layer                  = "overlay"
+background_opacity     = 0.7
+offset_x               = 20
+offset_y               = 8
+history_retention_hours = 168
+
+[osd]
+position           = "top_right"
+background_opacity = 0.7
+
+[lockscreen]
+enabled        = true
+blurred_desktop = true
+blur_intensity = 0.1
+tint_intensity = 0.0
+monitors       = ["eDP-1", "DP-3", "HDMI-A-1"]
+
+[audio]
+enable_overdrive = true
+enable_sounds    = false
+
+[brightness]
+enable_ddcutil = true
+
+[system.monitor]
+enabled = true
+
+[weather]
+enabled         = true
+refresh_minutes = 30
+unit            = "celsius"
+effects         = true
+
+# Noctalia geocodes этот адрес для Weather и Night Light.
+[location]
+auto_locate = false
+address     = "Лунинец, Беларусь"
+
+[nightlight]
+enabled         = false
+temperature_day = 6500
+temperature_night = 4000
+
+# Панель повторяет текущую структуру v4; v4 QML-плагины не переносятся.
+[bar.main]
+position           = "top"
+thickness          = 34
+background_opacity = 0.7
+radius             = 12
+margin_ends        = 4
+margin_edge        = 4
+padding            = 2
+widget_spacing     = 6
+shadow             = false
+auto_hide          = false
+reserve_space      = true
+capsule            = false
+start  = ["workspaces", "sysmon", "active_window"]
+center = ["notifications", "clock", "media"]
+end    = ["clipboard", "tray", "keyboard_layout", "battery", "volume", "brightness", "bluetooth", "network", "caffeine", "privacy", "control-center", "session"]
+
+[widget.clock]
+format         = "{:%H:%M %a, %b %d}"
+tooltip_format = "{:%A, %B %d, %Y}"
+
+[dock]
+enabled             = true
+position            = "bottom"
+background_opacity  = 0.7
+show_running        = true
+auto_hide           = false
+reserve_space       = true
+active_monitor_only = false

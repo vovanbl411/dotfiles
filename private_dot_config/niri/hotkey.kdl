@@ -8,6 +8,9 @@ binds {
     // ==========================================
 
     Mod+Shift+Slash { show-hotkey-overlay; }
+    
+    // Switch Language
+    Mod+Space { spawn-sh "niri msg action switch-layout next"; }
 
     // Launchers
     Mod+T repeat=false hotkey-overlay-title="Open Terminal: kitty" { spawn "kitty"; }
@@ -184,24 +187,26 @@ binds {
 
     // Main toggles
     Mod+M repeat=false {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "controlCenter" "toggle";
+        spawn "noctalia" "msg" "panel-toggle" "control-center";
     }
     Mod+S repeat=false {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "settings" "toggle";
+        spawn "noctalia" "msg" "settings-toggle";
     }
     Alt+Space repeat=false {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle";
+        spawn "noctalia" "msg" "panel-toggle" "launcher";
     }
     Mod+C repeat=false {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "clipboard";
+        spawn "noctalia" "msg" "panel-toggle" "clipboard";
     }
     Mod+N repeat=false {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "notifications" "toggleHistory";
+        spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications";
+    }    
+    Mod+Alt+L {
+        spawn "noctalia" "msg" "session" "lock";
     }
-
     // Wallpaper
     Ctrl+Alt+W repeat=false {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "wallpaper" "toggle";
+        spawn "noctalia" "msg" "panel-toggle" "wallpaper";
     }
 
     // ==========================================

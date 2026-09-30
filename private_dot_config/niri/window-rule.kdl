@@ -103,13 +103,19 @@ window-rule {
 }
 
 // ==========================================
-// 6. Noctalia / Quickshell
+// 6. Noctalia v5
 // ==========================================
 
-// Noctalia
+// Settings открываются отдельным Wayland-окном, а не Quickshell surface.
 window-rule {
-    match app-id=r#"^org\.quickshell$"#
-    open-floating false
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width {
+        fixed 1080
+    }
+    default-window-height {
+        fixed 920
+    }
 }
 
 // ==========================================
