@@ -8,12 +8,12 @@ Personal workstation configuration managed by Chezmoi. The canonical checkout is
 
 ## Managed configurations
 
-The 51 managed files cover:
+The 52 managed files cover:
 
 - Umbriel: `umbriel/config.toml` and relative modules for session startup and environment, input, displays, layout, appearance, animations, window rules, and keybindings. `xdg-desktop-portal/umbriel-portals.conf` selects Umbriel and GTK by default, GNOME Keyring for Secret, and Luciole with GTK fallback for FileChooser.
 - Desktop themes: `noctalia/config.toml`, GTK 3/4 and Qt 6 consumer settings, and `environment.d/90-qt.conf` selecting `qt6ct`.
 - Applications: `luciole/settings.toml`, `yazi/yazi.toml`, `zellij/config.kdl`, `btop/btop.conf`, `htop/htoprc`, and `fastfetch/config.jsonc`.
-- Terminal and shells: `kitty/kitty.conf`, `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish`, `fish/functions/{abbrs,cat,ls}.fish`, `~/.bash_profile`, `~/.bashrc`, and `~/.local/bin/fzf-preview`.
+- Terminal and shells: `kitty/kitty.conf`, `glow/glow.yml`, `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish`, `fish/functions/{abbrs,cat,ls}.fish`, `~/.bash_profile`, `~/.bashrc`, and `~/.local/bin/fzf-preview`.
 - Editors and Git: `zed/settings.json`, `Code/User/settings.json`, `nano/nanorc` and `nano/syntax/*.nanorc`, `git/config` (delta pager, navigation, and line numbers), and `git/ignore` (excludes `**/.claude/settings.local.json`).
 
 Paths above are under `~/.config/` unless shown with `~/`.
@@ -60,6 +60,7 @@ umbriel config validate --json -c ~/.config/umbriel/config.toml
 ## Configuration ownership
 
 - **Noctalia:** Umbriel starts Noctalia. Chezmoi owns the baseline; GUI overrides in Noctalia's state-directory `settings.toml` take precedence. Noctalia owns generated themes, palettes, catalogs and plugin resources, and its runtime data. Keep the built-in Kitty, btop, GTK, Qt, and Umbriel templates enabled. Preserve Kitty's single `include themes/noctalia.conf`, btop's `color_theme = "noctalia"`, the GTK `noctalia.css` imports, the Qt palette path, and Umbriel's optional `noctalia.toml` include. Umbriel works without the generated palette; its optional local `acous_audio` and `acous_audio_16` effects are also unmanaged.
+- **bat, lsd, and Glow:** Keep the `bat`, `lsd`, and `glow` community templates enabled; all three are in the Noctalia baseline. Noctalia writes `bat/themes/noctalia.tmTheme` and `lsd/colors.yaml`; its hooks own the selectors in `bat/config` and `lsd/config.yaml` and rebuild the Bat cache. Leave those files and `~/.cache/bat/` unmanaged by Chezmoi. Chezmoi owns `glow/glow.yml`; Noctalia owns the required `glow/noctalia.json`. Noctalia must generate that file before Glow can use the configured style. Its absolute path is workstation-specific: adjust it for a different home or config directory.
 - **Other themes:** Noctalia owns Luciole's `colors.toml`, Yazi's `theme.toml` integration and `flavors/noctalia.yazi/` output, Zellij's `themes/noctalia.kdl`, and `fzf/themes/noctalia.{fish,sh}` (not sourced automatically). Fastfetch instead uses a managed static configuration: **keep the Noctalia Fastfetch community template disabled**, including in GUI overrides, so its hook cannot overwrite `fastfetch/config.jsonc`.
 - **Zed:** Chezmoi owns model preferences, the registry `codex-acp` declaration, and `codebase-memory-mcp` connection settings. Accounts, the MCP installation and its index are local. The configured MCP executable is `/home/vladimir/.local/bin/codebase-memory-mcp`. Zed selects system-mode Ayu, not the separate Noctalia-generated theme.
 - **VS Code:** Workspace Trust is enabled: untrusted workspaces can open in Restricted Mode, the startup prompt is shown once, and untrusted files open in a new window. VS Code selects `NoctaliaTheme`; Noctalia writes the theme asset inside the specified extension version. The Kubernetes extension uses explicit workstation paths under `/home/vladimir/.local/state/vs-kubernetes/tools/`. Review the executable paths used by both editor integrations on another machine; do not assume desktop-launched processes resolve them by name.

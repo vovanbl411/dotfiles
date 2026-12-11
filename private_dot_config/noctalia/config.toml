@@ -51,7 +51,7 @@ pure_black_dark = false
 enable_builtin_templates   = true
 builtin_ids                = ["btop", "cava", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "qt", "umbriel"]
 enable_community_templates = true
-community_ids = ["claude-code", "codex", "discord", "telegram", "vscode", "zed", "steam", "obs", "zellij", "fzf", "glow"]
+community_ids = ["claude-code", "codex", "discord", "telegram", "vscode", "zed", "steam", "obs", "zellij", "fzf", "glow", "bat", "lsd"]
 
 [wallpaper]
 enabled               = true

@@ -8,12 +8,12 @@
 
 ## Управляемая конфигурация
 
-Под управлением Chezmoi находится 51 файл:
+Под управлением Chezmoi находится 52 файла:
 
 - Umbriel: `umbriel/config.toml` и подключаемые по относительным путям модули запуска и окружения сеанса, ввода, мониторов, раскладки, оформления, анимаций, правил окон и сочетаний клавиш. `xdg-desktop-portal/umbriel-portals.conf` выбирает Umbriel и GTK по умолчанию, GNOME Keyring для Secret и Luciole с резервным GTK для FileChooser.
 - Темы рабочего стола: `noctalia/config.toml`, настройки потребителей тем GTK 3/4 и Qt 6, а также `environment.d/90-qt.conf`, который выбирает `qt6ct`.
 - Приложения: `luciole/settings.toml`, `yazi/yazi.toml`, `zellij/config.kdl`, `btop/btop.conf`, `htop/htoprc` и `fastfetch/config.jsonc`.
-- Терминал и оболочки: `kitty/kitty.conf`, `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish`, `fish/functions/{abbrs,cat,ls}.fish`, `~/.bash_profile`, `~/.bashrc` и `~/.local/bin/fzf-preview`.
+- Терминал и оболочки: `kitty/kitty.conf`, `glow/glow.yml`, `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish`, `fish/functions/{abbrs,cat,ls}.fish`, `~/.bash_profile`, `~/.bashrc` и `~/.local/bin/fzf-preview`.
 - Редакторы и Git: `zed/settings.json`, `Code/User/settings.json`, `nano/nanorc` и `nano/syntax/*.nanorc`, `git/config` (пейджер delta, навигация и номера строк) и `git/ignore` (исключает `**/.claude/settings.local.json`).
 
 Если путь не начинается с `~/`, он указан относительно `~/.config/`.
@@ -60,6 +60,7 @@ umbriel config validate --json -c ~/.config/umbriel/config.toml
 ## Кто управляет настройками
 
 - **Noctalia:** Umbriel запускает Noctalia. Chezmoi управляет базовой конфигурацией; переопределения из GUI в файле `settings.toml` в каталоге состояния Noctalia имеют приоритет. Noctalia управляет сгенерированными темами, палитрами, каталогами, ресурсами плагинов и рабочими данными. Оставляйте встроенные шаблоны Kitty, btop, GTK, Qt и Umbriel включёнными. Сохраняйте единственную строку `include themes/noctalia.conf` в Kitty, `color_theme = "noctalia"` в btop, импорты `noctalia.css` в GTK, путь к палитре Qt и необязательное подключение `noctalia.toml` в Umbriel. Umbriel работает без сгенерированной палитры; необязательные локальные эффекты `acous_audio` и `acous_audio_16` тоже не управляются Chezmoi.
+- **bat, lsd и Glow:** Оставляйте community-шаблоны `bat`, `lsd` и `glow` включёнными: все три заданы в базовой конфигурации Noctalia. Noctalia создаёт `bat/themes/noctalia.tmTheme` и `lsd/colors.yaml`; её хуки задают выбор тем в `bat/config` и `lsd/config.yaml`, а также обновляют кэш bat. Эти файлы и `~/.cache/bat/` не управляются Chezmoi. Chezmoi управляет `glow/glow.yml`, а Noctalia — необходимым `glow/noctalia.json`. Noctalia должна создать этот файл, прежде чем Glow сможет использовать настроенную тему. Абсолютный путь привязан к этой рабочей станции: укажите другой путь при смене домашнего каталога или каталога конфигурации.
 - **Другие темы:** Noctalia управляет `colors.toml` для Luciole, привязкой `theme.toml` и файлами `flavors/noctalia.yazi/` для Yazi, `themes/noctalia.kdl` для Zellij и `fzf/themes/noctalia.{fish,sh}` (автоматически не подключаются). У Fastfetch отдельная управляемая конфигурация со статическими цветами: **оставляйте community-шаблон Fastfetch в Noctalia отключённым**, в том числе в переопределениях из GUI, чтобы его хук не мог перезаписать `fastfetch/config.jsonc`.
 - **Zed:** Chezmoi управляет настройками моделей, объявлением `codex-acp` из реестра и параметрами подключения `codebase-memory-mcp`. Учётные записи, установка MCP и его индекс остаются локальными. Для MCP задан исполняемый файл `/home/vladimir/.local/bin/codebase-memory-mcp`. Zed выбирает тему Ayu по системному режиму, а не отдельную тему, которую генерирует Noctalia.
 - **VS Code:** Workspace Trust включён: недоверенные рабочие области могут открываться в ограниченном режиме, запрос при запуске показывается один раз, недоверенные файлы открываются в новом окне. В VS Code выбрана тема `NoctaliaTheme`; Noctalia записывает файл темы в каталог указанной версии расширения. Расширение Kubernetes использует явные локальные пути в `/home/vladimir/.local/state/vs-kubernetes/tools/`. На другой машине проверьте пути к исполняемым файлам, которые используют интеграции обоих редакторов; не рассчитывайте, что процессы, запущенные из рабочего окружения, найдут их по имени.
