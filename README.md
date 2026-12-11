@@ -2,149 +2,82 @@
 
 English · [Русский](README.ru.md)
 
-Personal workstation configuration managed with Chezmoi. Edit the source tree, not the deployed files. The canonical checkout is `~/myGit-repositories/dotfiles`; `private_dot_config/` maps to `~/.config/`.
+## Overview
 
-## Managed configuration
+Personal workstation configuration managed by Chezmoi. The canonical checkout is `~/myGit-repositories/dotfiles`. Edit the source, not the deployed files; `private_dot_config/` maps to `~/.config/`.
 
-- Umbriel 1.0.0: entry point and modules for session startup, input, displays, layout, appearance, animations, window rules, and keybindings.
-- The Umbriel session's `xdg-desktop-portal/umbriel-portals.conf`: Umbriel and GTK backends, GNOME Keyring for Secret, and Luciole with GTK fallback for FileChooser.
-- Noctalia's declarative `config.toml`, GTK 3/4 and Qt 6 theme consumers, and `environment.d/90-qt.conf` selecting `qt6ct`.
-- `luciole/settings.toml`: browser and file chooser preferences.
-- `yazi/yazi.toml`: file manager and preview preferences.
-- `zellij/config.kdl`: keybinding preset, theme selection, and startup behavior.
-- `btop/btop.conf`, `htop/htoprc`, and `fastfetch/config.jsonc`: CLI monitoring and system information preferences.
-- `zed/settings.json` and `Code/User/settings.json`: editor preferences and selected integrations.
-- `git/config`: portable Git preferences for delta.
-- Kitty: `kitty/kitty.conf`.
-- Fish: `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish`, and `fish/functions/{abbrs,cat,ls}.fish`.
-- Bash: `~/.bash_profile` and `~/.bashrc`.
-- fzf: executable preview helper `~/.local/bin/fzf-preview`.
-- `git/ignore`: global exclusion for Claude Code’s personal project overrides (`**/.claude/settings.local.json`).
+## Managed configurations
 
-Umbriel and its portal profile have moved from `umbriel-config` into this repository. Do not deploy those paths from the old repository again. Noctalia GUI overrides remain app-managed. Unlisted application settings are not managed here. `codex-config`, `freehand-config`, `tool-updater`, and `asus-user-status-led` remain separate projects.
+The 42 managed files cover:
 
-## Validate and deploy
+- Umbriel: `umbriel/config.toml` and relative modules for session startup and environment, input, displays, layout, appearance, animations, window rules, and keybindings. `xdg-desktop-portal/umbriel-portals.conf` selects Umbriel and GTK by default, GNOME Keyring for Secret, and Luciole with GTK fallback for FileChooser.
+- Desktop themes: `noctalia/config.toml`, GTK 3/4 and Qt 6 consumer settings, and `environment.d/90-qt.conf` selecting `qt6ct`.
+- Applications: `luciole/settings.toml`, `yazi/yazi.toml`, `zellij/config.kdl`, `btop/btop.conf`, `htop/htoprc`, and `fastfetch/config.jsonc`.
+- Terminal and shells: `kitty/kitty.conf`, `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish`, `fish/functions/{abbrs,cat,ls}.fish`, `~/.bash_profile`, `~/.bashrc`, and `~/.local/bin/fzf-preview`.
+- Editors and Git: `zed/settings.json`, `Code/User/settings.json`, `git/config` (delta pager, navigation, and line numbers), and `git/ignore` (excludes `**/.claude/settings.local.json`).
 
-On a fresh machine install Git, Chezmoi, and Umbriel 1.0.0 with its session launcher. Install Noctalia, the Umbriel and GTK portal backends, GNOME Keyring, Luciole, and `qt6ct` for the configured desktop. Install Yazi and Zellij if you use their configurations. Install btop, htop, and Fastfetch if you use their configurations. The optional Fastfetch Bluetooth status uses BlueZ (`bluetoothctl`). The configured appearance also uses Papirus icons and Inter and Liberation Sans fonts. Full keybinding functionality requires the apps and utilities named in the modules, including Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol`, and `brightnessctl`.
+Paths above are under `~/.config/` unless shown with `~/`.
 
-These examples use Bash. On a fresh machine, clone the source without deploying anything. Skip the clone if the canonical checkout already exists.
+## Requirements
+
+- **Base and desktop:** Git, Chezmoi, and Bash; Umbriel 1.0.0 with its session launcher; Noctalia 5.7.0; the Umbriel and GTK portal backends, GNOME Keyring, Luciole, and `qt6ct`. The appearance uses Papirus icons and Inter and Liberation Sans fonts. Umbriel bindings use Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol`, and `brightnessctl`.
+- **Terminal and CLI:** Kitty with `kitten` and Noto Sans Mono, Fish, fzf, zoxide, `bat`, and `lsd`. The preview helper uses `/bin/sh`, `file`, `awk`, `rsvg-convert`, `bsdtar`, and FFmpeg with PNG support; graphics use Kitty's `icat`. Shell integrations use mise and `gpg-connect-agent` when available. Some abbreviations assume Gentoo/Portage tools with `doas`, systemd, or `delta`. Install Yazi, Zellij, btop, htop, and Fastfetch as needed; Fastfetch's optional Bluetooth module uses BlueZ (`bluetoothctl`). Git's pager requires `delta`.
+- **Editors:** Zed and VS Code use JetBrains Mono Nerd Font, Maple Mono as fallback, and their respective Material Icon Theme extensions. VS Code uses `redhat.vscode-yaml`, `anthropic.claude-code`, the Kubernetes extension with Helm and kubectl, and `noctalia.noctaliatheme` **0.0.5** for the configured theme integration.
+
+## Installation and deployment
+
+On a fresh machine, clone the source without deploying it. Skip this step if the checkout already exists.
 
 ```bash
 mkdir -p "$HOME/myGit-repositories"
 git clone https://github.com/vovanbl411/dotfiles.git "$HOME/myGit-repositories/dotfiles"
 ```
 
-In the local Chezmoi configuration (`~/.config/chezmoi/chezmoi.toml` by default), set the top-level `sourceDir` to the absolute checkout path for your user, preserving any other settings:
+In the local Chezmoi configuration (`~/.config/chezmoi/chezmoi.toml` by default), set the top-level `sourceDir` to the absolute checkout path, preserving other settings:
 
 ```toml
 sourceDir = "/home/YOUR_USER/myGit-repositories/dotfiles"
 ```
 
-Verify the source and open it with native Chezmoi commands; no source argument is needed. Use `exit` to leave the shell started by `chezmoi cd`.
+Before deploying on another machine, review `umbriel/outputs.toml` and `umbriel/window-rules.toml` for display modes and assignments, and Noctalia's output names, lockscreen widget positions, and pinned desktop IDs. Wallpapers and mpvpaper videos are local assets. The ASUS NumberPad user service and `user-status-led` binding are hardware-specific and require separate installation if used. Review the absolute palette path in `qt6ct/qt6ct.conf` and the editor paths below.
+
+Check the native source, validate Umbriel, and preview the changes (examples use Bash):
 
 ```bash
 chezmoi source-path
-chezmoi cd
-```
-
-Validate Umbriel and preview the intended targets before deployment:
-
-```bash
 umbriel config validate --json -c "$(chezmoi source-path)/private_dot_config/umbriel/config.toml"
-targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf,luciole/settings.toml,yazi/yazi.toml,zellij/config.kdl,git/ignore}
-         ~/.config/{btop/btop.conf,htop/htoprc,fastfetch/config.jsonc}
-         ~/.config/{zed/settings.json,Code/User/settings.json,git/config}
-         ~/.config/kitty/kitty.conf ~/.config/fish/config.fish
-         ~/.config/fish/conf.d/{abbreviations,fzf,zoxide}.fish
-         ~/.config/fish/functions/{abbrs,cat,ls}.fish
-         ~/.bash_profile ~/.bashrc ~/.local/bin/fzf-preview)
-chezmoi diff "${targets[@]}"
+chezmoi diff
 ```
 
-Umbriel validation should report `"valid": true` with no diagnostics. On a fresh machine, review `outputs.toml` and `window-rules.toml` for hardware-specific modes and monitor assignments. Review the absolute palette path in `qt6ct/qt6ct.conf` if the home path differs. The ASUS NumberPad service and `user-status-led` binding are hardware-specific and require external installation if used.
-
-Before deploying Fastfetch, make sure its Noctalia community template is disabled (see below). After reviewing the diff, the owner can deploy those targets with `chezmoi apply --interactive "${targets[@]}"`. This writes the selected files to your home directory; skip it when the diff is empty. Validate the deployed Umbriel configuration with `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
-
-## Kitty, shells, and fzf
-
-Kitty launches Fish directly. Bash remains the account login shell and hands off to Fish only on interactive logins with a TTY (including SSH with a PTY), provided Fish is available and is not the parent process. Non-login Bash, Bash commands run with `-c`, and noninteractive sessions do not switch. Fish sets up the user tool directories in `PATH` independently, activates mise when available, and configures GnuPG only for an interactive terminal.
-
-This setup uses Kitty with `kitten` and the Noto Sans Mono font, Fish, Bash, fzf, zoxide, `bat`, and `lsd`. The preview helper uses `/bin/sh`, `file`, `awk`, `rsvg-convert`, `bsdtar`, and FFmpeg with PNG support. The corresponding integrations use `gpg-connect-agent` and mise; abbreviations use Git (and `delta` for `gshs`), Gentoo/Portage tools with `doas`, and systemd tools.
-
-Kitty remote control is intentionally disabled and no socket is configured. Source changes have no effect on running instances. Activate the new configuration after deployment; close and reopen existing Kitty instances to remove their old listening sockets, since a config reload does not close them.
-
-Noctalia generates `kitty/themes/noctalia.conf` and `fzf/themes/noctalia.{fish,sh}`. Do not add them to Chezmoi. `kitty.conf` retains the single `include themes/noctalia.conf` line expected by the Noctalia hook. The fzf theme scripts are not sourced automatically.
-
-## Luciole, Yazi, and Zellij ownership
-
-Chezmoi owns the reviewed Luciole preference baseline. After intentional GUI changes, review `chezmoi diff ~/.config/luciole/settings.toml`, then promote the changes with `chezmoi re-add ~/.config/luciole/settings.toml` and review the source diff. Do not add Luciole’s `colors.toml`, locks, or runtime data; Noctalia owns the palette.
-
-Chezmoi manages only `yazi/yazi.toml`. Noctalia owns the existing `yazi/theme.toml` integration and `yazi/flavors/noctalia.yazi/` output.
-
-Chezmoi manages only `zellij/config.kdl`. Noctalia generates `zellij/themes/noctalia.kdl`; local keymap exports, layouts, downloaded plugins, and session state stay outside Chezmoi.
-
-## btop, htop, and Fastfetch ownership
-
-Chezmoi manages the reviewed btop and htop preference baselines. After intentional interactive changes, review `chezmoi diff <target>`, then promote the changes with `chezmoi re-add <target>` and review the source diff. Use `~/.config/btop/btop.conf` or `~/.config/htop/htoprc` as the target.
-
-Keep Noctalia's built-in btop template enabled: it generates `btop/themes/noctalia.theme` and leaves the existing `color_theme = "noctalia"` selector alone. If you change or disable that template, reconsider the managed selector. Do not import generated themes or runtime files.
-
-Chezmoi manages Fastfetch's primary config independently, with static colors that do not follow Noctalia. Keep the Noctalia Fastfetch community template disabled so its hook cannot write that config; do not import `fastfetch/themes/noctalia.jsonc`. The import does not change the local GUI selection or deploy the config. If Fastfetch is enabled there, the owner must disable only that template in Noctalia before previewing and deploying the managed Fastfetch config.
-
-## Editor settings and theme ownership
-
-Chezmoi manages the Zed and VS Code user settings, not extensions, authentication, workspace data, or caches. Both use JetBrains Mono Nerd Font, Maple Mono as a fallback, and their respective Material Icon Theme extensions.
-
-Zed retains its system-mode Ayu themes. Noctalia owns the separate generated `zed/themes/noctalia.json`; the settings do not select it. Chezmoi manages the declarative model preferences, registry `codex-acp` declaration and `codebase-memory-mcp` connection settings; account access and the MCP installation and index remain local. The MCP command still uses `/home/vladimir/.local/bin/codebase-memory-mcp`: resolution by name from a desktop-launched Zed session was not verified. Review the path on another machine.
-
-VS Code keeps `NoctaliaTheme`. Noctalia owns the generated asset inside `noctalia.noctaliatheme` 0.0.5; the template expects that extension version and path. The YAML formatter and Claude Code panel preferences use `redhat.vscode-yaml` and `anthropic.claude-code`. The Kubernetes extension retains the workstation-local Helm and kubectl paths under `/home/vladimir/.local/state/vs-kubernetes/tools/`; automatic resolution from the desktop-launched extension host was not verified. Review these paths on another machine. Workspace Trust is enabled: untrusted workspaces can open in Restricted Mode, the startup prompt is shown once, and untrusted files open in a new window.
-
-## Git preference ownership
-
-Chezmoi manages `~/.config/git/config` for the delta pager, navigation and line numbers. Install `delta` to use these settings. Git reads the XDG file before `~/.gitconfig`; the latter can override it. Keep identity, signing, `commit.gpgsign`, and credential-helper configuration in the owner-managed `~/.gitconfig`. No include is needed. The managed `git/ignore` is unchanged.
-
-For the one-time migration on an existing workstation, preview the XDG file, review the diff, then deploy just that file:
+Umbriel should report `"valid": true` with no diagnostics. Confirm the Fastfetch template is disabled as described below. Deploy only the changes you reviewed; for a selective update, pass the same target paths to `diff` and `apply`. Skip deployment if the diff is empty. After deployment, verify the files and validate Umbriel again:
 
 ```bash
-chezmoi diff ~/.config/git/config
-chezmoi apply --interactive ~/.config/git/config
+chezmoi apply --interactive
+chezmoi verify
+umbriel config validate --json -c ~/.config/umbriel/config.toml
 ```
 
-If `~/.gitconfig` contains the three reviewed duplicates, run this check and cleanup. It checks both files before removing only those three local definitions. The three effective values should then come from `~/.config/git/config`: `delta`, `true`, and `true`. If the check fails, review the discrepancy before making changes. On a fresh machine with no duplicates, skip the cleanup.
+## Configuration ownership
+
+- **Noctalia:** Umbriel starts Noctalia. Chezmoi owns the baseline; GUI overrides in Noctalia's state-directory `settings.toml` take precedence. Noctalia owns generated themes, palettes, catalogs and plugin resources, and its runtime data. Keep the built-in Kitty, btop, GTK, Qt, and Umbriel templates enabled. Preserve Kitty's single `include themes/noctalia.conf`, btop's `color_theme = "noctalia"`, the GTK `noctalia.css` imports, the Qt palette path, and Umbriel's optional `noctalia.toml` include. Umbriel works without the generated palette; its optional local `acous_audio` and `acous_audio_16` effects are also unmanaged.
+- **Other themes:** Noctalia owns Luciole's `colors.toml`, Yazi's `theme.toml` integration and `flavors/noctalia.yazi/` output, Zellij's `themes/noctalia.kdl`, and `fzf/themes/noctalia.{fish,sh}` (not sourced automatically). Fastfetch instead uses a managed static configuration: **keep the Noctalia Fastfetch community template disabled**, including in GUI overrides, so its hook cannot overwrite `fastfetch/config.jsonc`.
+- **Zed:** Chezmoi owns model preferences, the registry `codex-acp` declaration, and `codebase-memory-mcp` connection settings. Accounts, the MCP installation and its index are local. The configured MCP executable is `/home/vladimir/.local/bin/codebase-memory-mcp`. Zed selects system-mode Ayu, not the separate Noctalia-generated theme.
+- **VS Code:** Workspace Trust is enabled: untrusted workspaces can open in Restricted Mode, the startup prompt is shown once, and untrusted files open in a new window. VS Code selects `NoctaliaTheme`; Noctalia writes the theme asset inside the specified extension version. The Kubernetes extension uses explicit workstation paths under `/home/vladimir/.local/state/vs-kubernetes/tools/`. Review the executable paths used by both editor integrations on another machine; do not assume desktop-launched processes resolve them by name.
+- **Git and local state:** Git reads `~/.config/git/config` before `~/.gitconfig`, which can override it. Keep identity, signing (including `commit.gpgsign`), and credential-helper settings in the owner-managed `~/.gitconfig`; no include is needed. Credentials, editor extensions, caches, histories, and runtime or workspace data are unmanaged. MIME associations (`~/.config/mimeapps.list`) and global mise settings (`~/.config/mise/config.toml`, including the local `opentofu` selection) are deliberately unmanaged; project tool settings belong to each project.
+- **Separate projects:** `codex-config`, `freehand-config`, `tool-updater`, and `asus-user-status-led` remain independent. System configuration, packaging, overlays, and infrastructure are outside this repository.
+
+## Maintenance
+
+In Umbriel, Alt+Space opens the Noctalia launcher and Super+Space switches the keyboard layout.
+
+Kitty launches Fish directly; remote control is disabled and no socket is configured. Restart Kitty for startup-only settings to take effect. Bash remains the account login shell and hands off to Fish only on an interactive login with a TTY, including SSH with a PTY, when Fish is available and is not the parent process. Non-login Bash, Bash commands run with `-c`, and noninteractive sessions do not switch. Fish sets up the user tool paths independently, activates mise when present, and sets up GnuPG only for an interactive terminal. In Fish, fzf's file picker uses the preview helper; its directory picker uses an `lsd` tree.
+
+For intentional application-side preference changes in Luciole, btop, or htop, inspect the target diff and re-add only that file if the changes belong in the baseline. For example:
 
 ```bash
-(
-    set -eu
-    xdg="$HOME/.config/git/config"
-    local_config="$HOME/.gitconfig"
-    for entry in core.pager=delta delta.navigate=true delta.line-numbers=true; do
-        key=${entry%%=*}
-        expected=${entry#*=}
-        if [[ $(git config --file "$xdg" --get-all "$key") != "$expected" ||
-              $(git config --file "$local_config" --get-all "$key") != "$expected" ]]; then
-            printf 'Unexpected value or count for %s; stop and review.\n' "$key" >&2
-            exit 1
-        fi
-    done
-    for key in core.pager delta.navigate delta.line-numbers; do
-        git config --file "$local_config" --unset-all "$key"
-        git -C "$HOME" config --show-scope --show-origin --get "$key"
-    done
-)
+chezmoi diff ~/.config/luciole/settings.toml
+chezmoi re-add ~/.config/luciole/settings.toml
+git -C "$(chezmoi source-path)" diff -- private_dot_config/luciole/private_settings.toml
 ```
 
-`~/.config/mimeapps.list` and the global `~/.config/mise/config.toml` deliberately remain unmanaged. Keep the existing global `opentofu = "latest"` selection local; project tool configuration belongs to each project.
-
-## Umbriel and theme generation
-
-`umbriel/config.toml` includes the sibling modules and `keybinds/` files using relative paths. Alt+Space opens Noctalia Launcher; Super+Space switches the keyboard layout. Optional local `acous_audio` and `acous_audio_16` effects are not managed and are not required.
-
-Umbriel starts Noctalia. The managed Noctalia config enables the built-in templates for Umbriel, GTK, Qt, and other consumers. Let Noctalia generate `umbriel/noctalia.toml` and the other theme outputs after deployment; do not add them to Chezmoi. The Umbriel include is optional, so the base configuration works before generation.
-
-## Noctalia personalization
-
-`noctalia/config.toml` provides the Noctalia 5.7.0 baseline. Changes made in the GUI are saved to Noctalia's `settings.toml` in its state directory and take precedence. Noctalia also owns histories, caches, downloaded catalogs, materialized plugins, and generated themes.
-
-The baseline enables eleven community templates that generate theme resources without editing primary application configuration. Additional templates that can edit application configs, profiles, or installed resources are not reproduced on a fresh install; existing GUI selections remain untouched. Before adding application configs to Chezmoi, check the enabled template hooks. For example, the built-in Kitty, btop, and cava hooks can edit their main configuration files. Keep the existing GTK imports and the optional Umbriel palette include so their hooks need not add them.
-
-Review the bar, dock, notification, OSD, and lockscreen output names and the lockscreen widget positions on different hardware. Pinned apps need the matching desktop IDs. Wallpapers and mpvpaper videos are external assets; select or assign them locally. Exact media selections are not part of this baseline.
+Review the resulting source diff. Before changing theme integrations, check whether enabled Noctalia hooks write to managed files; preserve the includes and selectors they expect.
