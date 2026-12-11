@@ -12,9 +12,13 @@
 - `luciole/settings.toml`: настройки файлового браузера и диалога выбора файлов.
 - `yazi/yazi.toml`: настройки файлового менеджера и предпросмотра.
 - `zellij/config.kdl`: набор сочетаний клавиш, выбор темы и поведение при запуске.
+- Kitty: `kitty/kitty.conf`.
+- Fish: `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish` и `fish/functions/{abbrs,cat,ls}.fish`.
+- Bash: `~/.bash_profile` и `~/.bashrc`.
+- fzf: исполняемый помощник предпросмотра `~/.local/bin/fzf-preview`.
 - `git/ignore`: глобальное исключение для личных настроек Claude Code в проектах (`**/.claude/settings.local.json`).
 
-Конфигурация Umbriel и его профиль портала перенесены из `umbriel-config` в этот репозиторий. Больше не развёртывайте эти файлы из старого репозитория. Переопределениями из GUI управляет Noctalia. Настройки Kitty, оболочки и других не перечисленных здесь приложений не управляются этим репозиторием. `codex-config`, `freehand-config`, `tool-updater` и `asus-user-status-led` остаются отдельными проектами.
+Конфигурация Umbriel и его профиль портала перенесены из `umbriel-config` в этот репозиторий. Больше не развёртывайте эти файлы из старого репозитория. Переопределениями из GUI управляет Noctalia. Настройки приложений, не перечисленных здесь, не управляются этим репозиторием. `codex-config`, `freehand-config`, `tool-updater` и `asus-user-status-led` остаются отдельными проектами.
 
 ## Проверка и развёртывание
 
@@ -44,13 +48,27 @@ chezmoi cd
 
 ```bash
 umbriel config validate --json -c "$(chezmoi source-path)/private_dot_config/umbriel/config.toml"
-targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf,luciole/settings.toml,yazi/yazi.toml,zellij/config.kdl,git/ignore})
+targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf,luciole/settings.toml,yazi/yazi.toml,zellij/config.kdl,git/ignore}
+         ~/.config/kitty/kitty.conf ~/.config/fish/config.fish
+         ~/.config/fish/conf.d/{abbreviations,fzf,zoxide}.fish
+         ~/.config/fish/functions/{abbrs,cat,ls}.fish
+         ~/.bash_profile ~/.bashrc ~/.local/bin/fzf-preview)
 chezmoi diff "${targets[@]}"
 ```
 
 Валидация Umbriel должна вернуть `"valid": true` без диагностик. На новой машине проверьте в `outputs.toml` и `window-rules.toml` режимы и привязки мониторов. Если путь к HOME отличается, проверьте абсолютный путь к палитре в `qt6ct/qt6ct.conf`. Служба ASUS NumberPad и сочетание клавиш для `user-status-led` зависят от оборудования и требуют отдельной установки, если используются.
 
-После проверки diff владелец может развернуть цели командой `chezmoi apply --interactive "${targets[@]}"`. Она записывает выбранную конфигурацию в `~/.config/`; если diff пуст, пропустите этот шаг. Развёрнутую конфигурацию Umbriel проверьте командой `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
+После проверки diff владелец может развернуть цели командой `chezmoi apply --interactive "${targets[@]}"`. Она записывает выбранные файлы в домашний каталог; если diff пуст, пропустите этот шаг. Развёрнутую конфигурацию Umbriel проверьте командой `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
+
+## Kitty, оболочки и fzf
+
+Kitty запускает Fish напрямую. Bash остаётся оболочкой входа и переключается на Fish только для интерактивного входа с TTY (в том числе по SSH с PTY), если Fish доступен и не является родительским процессом. Bash без входа, запуск с `-c` и неинтерактивные сеансы не переключаются. Fish самостоятельно добавляет каталоги пользовательских инструментов в `PATH`, подключает mise при наличии и настраивает GnuPG только для интерактивного терминала.
+
+Для этой конфигурации нужны Kitty с `kitten` и шрифтом Noto Sans Mono, Fish, Bash, fzf, zoxide, `bat` и `lsd`. Помощник предпросмотра использует `/bin/sh`, `file`, `awk`, `rsvg-convert`, `bsdtar` и FFmpeg с поддержкой PNG. Для соответствующих интеграций нужны `gpg-connect-agent` и mise; сокращения используют Git (и `delta` для `gshs`), утилиты Gentoo/Portage с `doas` и инструменты systemd.
+
+Удалённое управление Kitty намеренно выключено, сокет не настраивается. Изменения в исходниках не влияют на запущенные экземпляры. После развёртывания примените новый конфиг; чтобы убрать старые слушающие сокеты, закройте и заново откройте экземпляры Kitty: перезагрузка конфигурации сокеты не закрывает.
+
+Noctalia генерирует `kitty/themes/noctalia.conf` и `fzf/themes/noctalia.{fish,sh}`. Не добавляйте их в Chezmoi. В `kitty.conf` сохранена единственная строка `include themes/noctalia.conf`, которую ожидает хук Noctalia. Скрипты темы fzf автоматически не подключаются.
 
 ## Управление настройками Luciole, Yazi и Zellij
 
