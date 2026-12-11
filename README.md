@@ -9,12 +9,16 @@ Personal workstation configuration managed with Chezmoi. Edit the source tree, n
 - Umbriel 1.0.0: entry point and modules for session startup, input, displays, layout, appearance, animations, window rules, and keybindings.
 - The Umbriel session's `xdg-desktop-portal/umbriel-portals.conf`: Umbriel and GTK backends, GNOME Keyring for Secret, and Luciole with GTK fallback for FileChooser.
 - Noctalia's declarative `config.toml`, GTK 3/4 and Qt 6 theme consumers, and `environment.d/90-qt.conf` selecting `qt6ct`.
+- `luciole/settings.toml`: browser and file chooser preferences.
+- `yazi/yazi.toml`: file manager and preview preferences.
+- `zellij/config.kdl`: keybinding preset, theme selection, and startup behavior.
+- `git/ignore`: global exclusion for Claude Code’s personal project overrides (`**/.claude/settings.local.json`).
 
-Umbriel and its portal profile have moved from `umbriel-config` into this repository. Do not deploy those paths from the old repository again. Noctalia GUI overrides remain app-managed. Luciole preferences, Kitty, shell, and other application settings are not managed here yet. `codex-config`, `freehand-config`, `tool-updater`, and `asus-user-status-led` remain separate projects.
+Umbriel and its portal profile have moved from `umbriel-config` into this repository. Do not deploy those paths from the old repository again. Noctalia GUI overrides remain app-managed. Kitty, shell, and other unlisted application settings are not managed here. `codex-config`, `freehand-config`, `tool-updater`, and `asus-user-status-led` remain separate projects.
 
 ## Validate and deploy
 
-On a fresh machine install Git, Chezmoi, and Umbriel 1.0.0 with its session launcher. Install Noctalia, the Umbriel and GTK portal backends, GNOME Keyring, Luciole, and `qt6ct` for the configured desktop. The configured appearance also uses Papirus icons and Inter and Liberation Sans fonts. Full keybinding functionality requires the apps and utilities named in the modules, including Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol`, and `brightnessctl`.
+On a fresh machine install Git, Chezmoi, and Umbriel 1.0.0 with its session launcher. Install Noctalia, the Umbriel and GTK portal backends, GNOME Keyring, Luciole, and `qt6ct` for the configured desktop. Install Yazi and Zellij if you use their configurations. The configured appearance also uses Papirus icons and Inter and Liberation Sans fonts. Full keybinding functionality requires the apps and utilities named in the modules, including Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol`, and `brightnessctl`.
 
 These examples use Bash. On a fresh machine, clone the source without deploying anything. Skip the clone if the canonical checkout already exists.
 
@@ -40,13 +44,21 @@ Validate Umbriel and preview the intended targets before deployment:
 
 ```bash
 umbriel config validate --json -c "$(chezmoi source-path)/private_dot_config/umbriel/config.toml"
-targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf})
+targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf,luciole/settings.toml,yazi/yazi.toml,zellij/config.kdl,git/ignore})
 chezmoi diff "${targets[@]}"
 ```
 
 Umbriel validation should report `"valid": true` with no diagnostics. On a fresh machine, review `outputs.toml` and `window-rules.toml` for hardware-specific modes and monitor assignments. Review the absolute palette path in `qt6ct/qt6ct.conf` if the home path differs. The ASUS NumberPad service and `user-status-led` binding are hardware-specific and require external installation if used.
 
 After reviewing the diff, the owner can deploy those targets with `chezmoi apply --interactive "${targets[@]}"`. This writes the selected configuration to `~/.config/`; skip it when the diff is empty. Validate the deployed Umbriel configuration with `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
+
+## Luciole, Yazi, and Zellij ownership
+
+Chezmoi owns the reviewed Luciole preference baseline. After intentional GUI changes, review `chezmoi diff ~/.config/luciole/settings.toml`, then promote the changes with `chezmoi re-add ~/.config/luciole/settings.toml` and review the source diff. Do not add Luciole’s `colors.toml`, locks, or runtime data; Noctalia owns the palette.
+
+Chezmoi manages only `yazi/yazi.toml`. Yazi 26.9.1 reads `[mgr]` and ignores the preserved legacy `[manager]` section; changing it would activate the saved hidden-file and sorting preferences. Noctalia owns the existing `yazi/theme.toml` integration and `yazi/flavors/noctalia.yazi/` output.
+
+Chezmoi manages only `zellij/config.kdl`. Noctalia generates `zellij/themes/noctalia.kdl`; local keymap exports, layouts, downloaded plugins, and session state stay outside Chezmoi.
 
 ## Umbriel and theme generation
 

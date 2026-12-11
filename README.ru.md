@@ -9,12 +9,16 @@
 - Umbriel 1.0.0: главный файл и модули запуска сеанса, ввода, мониторов, раскладки, оформления, анимаций, правил окон и сочетаний клавиш.
 - `xdg-desktop-portal/umbriel-portals.conf` для сеанса Umbriel: бэкенды Umbriel и GTK, GNOME Keyring для Secret, Luciole с резервным GTK для FileChooser.
 - Декларативный `config.toml` Noctalia, настройки потребителей тем GTK 3/4 и Qt 6, а также `environment.d/90-qt.conf`, который выбирает `qt6ct`.
+- `luciole/settings.toml`: настройки файлового браузера и диалога выбора файлов.
+- `yazi/yazi.toml`: настройки файлового менеджера и предпросмотра.
+- `zellij/config.kdl`: набор сочетаний клавиш, выбор темы и поведение при запуске.
+- `git/ignore`: глобальное исключение для личных настроек Claude Code в проектах (`**/.claude/settings.local.json`).
 
-Конфигурация Umbriel и его профиль портала перенесены из `umbriel-config` в этот репозиторий. Больше не развёртывайте эти файлы из старого репозитория. Переопределениями из GUI управляет Noctalia. Настройки Luciole, Kitty, оболочки и других приложений пока не управляются здесь. `codex-config`, `freehand-config`, `tool-updater` и `asus-user-status-led` остаются отдельными проектами.
+Конфигурация Umbriel и его профиль портала перенесены из `umbriel-config` в этот репозиторий. Больше не развёртывайте эти файлы из старого репозитория. Переопределениями из GUI управляет Noctalia. Настройки Kitty, оболочки и других не перечисленных здесь приложений не управляются этим репозиторием. `codex-config`, `freehand-config`, `tool-updater` и `asus-user-status-led` остаются отдельными проектами.
 
 ## Проверка и развёртывание
 
-На новой машине установите Git, Chezmoi и Umbriel 1.0.0 с программой запуска сеанса. Для настроенного рабочего окружения установите Noctalia, бэкенды портала Umbriel и GTK, GNOME Keyring, Luciole и `qt6ct`. Оформление также использует значки Papirus и шрифты Inter и Liberation Sans. Для работы всех сочетаний клавиш нужны указанные в модулях приложения и утилиты, в том числе Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol` и `brightnessctl`.
+На новой машине установите Git, Chezmoi и Umbriel 1.0.0 с программой запуска сеанса. Для настроенного рабочего окружения установите Noctalia, бэкенды портала Umbriel и GTK, GNOME Keyring, Luciole и `qt6ct`. Установите Yazi и Zellij, если используете их конфигурации. Оформление также использует значки Papirus и шрифты Inter и Liberation Sans. Для работы всех сочетаний клавиш нужны указанные в модулях приложения и утилиты, в том числе Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol` и `brightnessctl`.
 
 Примеры рассчитаны на Bash. На новой машине клонируйте исходники без развёртывания. Если основная рабочая копия уже существует, пропустите клонирование.
 
@@ -40,13 +44,21 @@ chezmoi cd
 
 ```bash
 umbriel config validate --json -c "$(chezmoi source-path)/private_dot_config/umbriel/config.toml"
-targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf})
+targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf,luciole/settings.toml,yazi/yazi.toml,zellij/config.kdl,git/ignore})
 chezmoi diff "${targets[@]}"
 ```
 
 Валидация Umbriel должна вернуть `"valid": true` без диагностик. На новой машине проверьте в `outputs.toml` и `window-rules.toml` режимы и привязки мониторов. Если путь к HOME отличается, проверьте абсолютный путь к палитре в `qt6ct/qt6ct.conf`. Служба ASUS NumberPad и сочетание клавиш для `user-status-led` зависят от оборудования и требуют отдельной установки, если используются.
 
 После проверки diff владелец может развернуть цели командой `chezmoi apply --interactive "${targets[@]}"`. Она записывает выбранную конфигурацию в `~/.config/`; если diff пуст, пропустите этот шаг. Развёрнутую конфигурацию Umbriel проверьте командой `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
+
+## Управление настройками Luciole, Yazi и Zellij
+
+Chezmoi управляет проверенной базовой конфигурацией Luciole. После намеренных изменений в GUI проверьте `chezmoi diff ~/.config/luciole/settings.toml`, затем перенесите изменения в исходники командой `chezmoi re-add ~/.config/luciole/settings.toml` и проверьте diff исходников. Не добавляйте `colors.toml`, файлы блокировки и рабочие данные Luciole: палитрой управляет Noctalia.
+
+Для Yazi Chezmoi управляет только `yazi/yazi.toml`. Yazi 26.9.1 читает `[mgr]` и игнорирует сохранённую устаревшую секцию `[manager]`; её переименование активировало бы сохранённые настройки скрытых файлов и сортировки. Noctalia управляет существующей привязкой темы в `yazi/theme.toml` и генерирует `yazi/flavors/noctalia.yazi/`.
+
+Для Zellij Chezmoi управляет только `zellij/config.kdl`. Noctalia генерирует `zellij/themes/noctalia.kdl`; локальные экспорты сочетаний клавиш, раскладки, скачанные плагины и состояние сеансов остаются вне Chezmoi.
 
 ## Umbriel и генерация тем
 
