@@ -56,7 +56,7 @@ After reviewing the diff, the owner can deploy those targets with `chezmoi apply
 
 Chezmoi owns the reviewed Luciole preference baseline. After intentional GUI changes, review `chezmoi diff ~/.config/luciole/settings.toml`, then promote the changes with `chezmoi re-add ~/.config/luciole/settings.toml` and review the source diff. Do not add Luciole’s `colors.toml`, locks, or runtime data; Noctalia owns the palette.
 
-Chezmoi manages only `yazi/yazi.toml`. Yazi 26.9.1 reads `[mgr]` and ignores the preserved legacy `[manager]` section; changing it would activate the saved hidden-file and sorting preferences. Noctalia owns the existing `yazi/theme.toml` integration and `yazi/flavors/noctalia.yazi/` output.
+Chezmoi manages only `yazi/yazi.toml`. Noctalia owns the existing `yazi/theme.toml` integration and `yazi/flavors/noctalia.yazi/` output.
 
 Chezmoi manages only `zellij/config.kdl`. Noctalia generates `zellij/themes/noctalia.kdl`; local keymap exports, layouts, downloaded plugins, and session state stay outside Chezmoi.
 

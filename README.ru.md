@@ -56,7 +56,7 @@ chezmoi diff "${targets[@]}"
 
 Chezmoi управляет проверенной базовой конфигурацией Luciole. После намеренных изменений в GUI проверьте `chezmoi diff ~/.config/luciole/settings.toml`, затем перенесите изменения в исходники командой `chezmoi re-add ~/.config/luciole/settings.toml` и проверьте diff исходников. Не добавляйте `colors.toml`, файлы блокировки и рабочие данные Luciole: палитрой управляет Noctalia.
 
-Для Yazi Chezmoi управляет только `yazi/yazi.toml`. Yazi 26.9.1 читает `[mgr]` и игнорирует сохранённую устаревшую секцию `[manager]`; её переименование активировало бы сохранённые настройки скрытых файлов и сортировки. Noctalia управляет существующей привязкой темы в `yazi/theme.toml` и генерирует `yazi/flavors/noctalia.yazi/`.
+Для Yazi Chezmoi управляет только `yazi/yazi.toml`. Noctalia управляет существующей привязкой темы в `yazi/theme.toml` и генерирует `yazi/flavors/noctalia.yazi/`.
 
 Для Zellij Chezmoi управляет только `zellij/config.kdl`. Noctalia генерирует `zellij/themes/noctalia.kdl`; локальные экспорты сочетаний клавиш, раскладки, скачанные плагины и состояние сеансов остаются вне Chezmoi.
 
