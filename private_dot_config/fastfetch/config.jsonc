@@ -1,0 +1,207 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "source": "Gentoo",
+    "color": {
+      "1": "magenta",
+      "2": "white",
+    },
+    "padding": {
+      "top": 8,
+    },
+  },
+  "modules": [
+    // ╭── System ─────────────
+    {
+      "type": "title",
+      "key": "╭── System ─────────────",
+      "format": "  ",
+    },
+    {
+      "type": "os",
+      "key": "│ 󰣇 OS ",
+      "format": "{3} {12} ",
+    },
+    {
+      "type": "kernel",
+      "key": "│  Kernel ",
+      "format": "{1} {2} ",
+    },
+    {
+      "type": "uptime",
+      "key": "│  Uptime ",
+    },
+    {
+      "type": "packages",
+      "key": "│ 󰏖 Packages ",
+    },
+    {
+      "type": "shell",
+      "key": "│  Shell ",
+    },
+    {
+      "type": "wm",
+      "key": "│ 󰨇 Window Manager ",
+    },
+    {
+      "type": "lm",
+      "key": "│ 󰧨 Login Manager ",
+    },
+    // ├── Hardware ───────────
+    {
+      "type": "title",
+      "key": "├── Hardware ───────────",
+      "format": "  ",
+    },
+    {
+      "type": "host",
+      "key": "│ 󰌢 Model ",
+      "format": "{name:24}",
+    },
+    {
+      "type": "cpu",
+      "key": "│ 󰻠 CPU ",
+      "temp": true,
+      "format": "{name~27} ({core-types}) @ {freq-max} - {temperature}",
+    },
+    {
+      "type": "gpu",
+      "key": "│ 󰢮 GPU ",
+      "temp": true,
+    },
+    {
+      "type": "memory",
+      "key": "│ 󰍛 Memory ",
+      "format": "{1} / {2} ({3}) ",
+    },
+    {
+      "type": "disk",
+      "key": "│ 󰋊 Disk (/) ",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage})",
+    },
+    {
+      "type": "disk",
+      "key": "│ 󰋊 Disk (/home) ",
+      "folders": "/home",
+      "format": "{size-used} / {size-total} ({size-percentage})",
+    },
+    {
+      "type": "battery",
+      "key": "│  Battery ",
+    },
+    {
+      "type": "poweradapter",
+      "key": "│  Power Adapter ",
+    },
+    // ├── Displays ───────────
+    {
+      "type": "custom",
+      "key": "├── Displays ───────────",
+      "format": "  ",
+    },
+    {
+      "type": "display",
+      "key": "│ 󰍹 ",
+    },
+    // ├── Multimedia ─────────
+    {
+      "type": "custom",
+      "key": "├── Multimedia ─────────",
+      "format": "  ",
+    },
+    {
+      "type": "sound",
+      "key": "│  Audio ",
+      "format": "{name} · {volume-percentage}",
+    },
+    {
+      "type": "media",
+      "key": "│ 󰎆 Media ",
+      "format": "{3} - {1} ",
+    },
+    // ├── Network ────────────
+    {
+      "type": "custom",
+      "key": "├── Network ────────────",
+      "format": "  ",
+    },
+    {
+      "type": "wifi",
+      "key": "│  WiFi ",
+      "format": "{inf-desc} ({status})",
+    },
+    {
+      "type": "command",
+      "key": "│  Bluetooth ",
+      "text": "if status=$(LC_ALL=C bluetoothctl show 2>/dev/null); then printf '%s\\n' \"$status\" | awk '$0 ~ /^[[:space:]]*Powered:[[:space:]]+yes[[:space:]]*$/ {print \"On\"; found=1; exit} $0 ~ /^[[:space:]]*Powered:[[:space:]]+no[[:space:]]*$/ {print \"Off\"; found=1; exit} END {if (!found) print \"Unavailable\"}'; else echo Unavailable; fi",
+    },
+    {
+      "type": "localip",
+      "key": "│ 󰩟 Local IP ",
+      "showIpv4": true,
+      "showIpv6": false,
+      "showMac": false,
+      "showMtu": false,
+      "showPrefix": false,
+    },
+    // ├── Infrastructure ─────
+    {
+      "type": "custom",
+      "key": "├── Infrastructure ─────",
+      "format": "  ",
+    },
+    {
+      "type": "processes",
+      "key": "│ 󰩭 Processes ",
+    },
+    {
+      "type": "loadavg",
+      "key": "│ 󰊚 Load Average ",
+    },
+    {
+      "type": "swap",
+      "key": "│ 󰓡 Swap ",
+    },
+    // ├── Terminal ───────────
+    {
+      "type": "custom",
+      "key": "├── Terminal ───────────",
+      "format": "  ",
+    },
+    {
+      "type": "terminal",
+      "key": "│  Terminal ",
+    },
+    // ╰── Colors ─────────────
+    {
+      "type": "colors",
+      "key": "╰── Colors ─────────────",
+      "symbol": "circle",
+    },
+  ],
+  "display": {
+    "freq": {
+      "ndigits": 2,
+    },
+    "separator": "   ",
+    "color": {
+      "keys": "magenta",
+      "title": "blue",
+    },
+    "brightColor": true,
+    "percent": {
+      "type": 9,
+    },
+    "bar": {
+      "width": 10,
+      "char": {
+        "elapsed": "█ ",
+        "total": "░ ",
+      },
+    },
+    "key": {
+      "width": 24,
+    },
+  },
+}

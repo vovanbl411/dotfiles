@@ -12,6 +12,7 @@
 - `luciole/settings.toml`: настройки файлового браузера и диалога выбора файлов.
 - `yazi/yazi.toml`: настройки файлового менеджера и предпросмотра.
 - `zellij/config.kdl`: набор сочетаний клавиш, выбор темы и поведение при запуске.
+- `btop/btop.conf`, `htop/htoprc` и `fastfetch/config.jsonc`: настройки консольных мониторов и вывода сведений о системе.
 - Kitty: `kitty/kitty.conf`.
 - Fish: `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish` и `fish/functions/{abbrs,cat,ls}.fish`.
 - Bash: `~/.bash_profile` и `~/.bashrc`.
@@ -22,7 +23,7 @@
 
 ## Проверка и развёртывание
 
-На новой машине установите Git, Chezmoi и Umbriel 1.0.0 с программой запуска сеанса. Для настроенного рабочего окружения установите Noctalia, бэкенды портала Umbriel и GTK, GNOME Keyring, Luciole и `qt6ct`. Установите Yazi и Zellij, если используете их конфигурации. Оформление также использует значки Papirus и шрифты Inter и Liberation Sans. Для работы всех сочетаний клавиш нужны указанные в модулях приложения и утилиты, в том числе Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol` и `brightnessctl`.
+На новой машине установите Git, Chezmoi и Umbriel 1.0.0 с программой запуска сеанса. Для настроенного рабочего окружения установите Noctalia, бэкенды портала Umbriel и GTK, GNOME Keyring, Luciole и `qt6ct`. Установите Yazi и Zellij, если используете их конфигурации. Установите btop, htop и Fastfetch, если используете их конфигурации. Необязательный вывод состояния Bluetooth в Fastfetch использует BlueZ (`bluetoothctl`). Оформление также использует значки Papirus и шрифты Inter и Liberation Sans. Для работы всех сочетаний клавиш нужны указанные в модулях приложения и утилиты, в том числе Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol` и `brightnessctl`.
 
 Примеры рассчитаны на Bash. На новой машине клонируйте исходники без развёртывания. Если основная рабочая копия уже существует, пропустите клонирование.
 
@@ -49,6 +50,7 @@ chezmoi cd
 ```bash
 umbriel config validate --json -c "$(chezmoi source-path)/private_dot_config/umbriel/config.toml"
 targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf,luciole/settings.toml,yazi/yazi.toml,zellij/config.kdl,git/ignore}
+         ~/.config/{btop/btop.conf,htop/htoprc,fastfetch/config.jsonc}
          ~/.config/kitty/kitty.conf ~/.config/fish/config.fish
          ~/.config/fish/conf.d/{abbreviations,fzf,zoxide}.fish
          ~/.config/fish/functions/{abbrs,cat,ls}.fish
@@ -58,7 +60,7 @@ chezmoi diff "${targets[@]}"
 
 Валидация Umbriel должна вернуть `"valid": true` без диагностик. На новой машине проверьте в `outputs.toml` и `window-rules.toml` режимы и привязки мониторов. Если путь к HOME отличается, проверьте абсолютный путь к палитре в `qt6ct/qt6ct.conf`. Служба ASUS NumberPad и сочетание клавиш для `user-status-led` зависят от оборудования и требуют отдельной установки, если используются.
 
-После проверки diff владелец может развернуть цели командой `chezmoi apply --interactive "${targets[@]}"`. Она записывает выбранные файлы в домашний каталог; если diff пуст, пропустите этот шаг. Развёрнутую конфигурацию Umbriel проверьте командой `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
+Перед развёртыванием Fastfetch убедитесь, что его community-шаблон Noctalia отключён (см. ниже). После проверки diff владелец может развернуть цели командой `chezmoi apply --interactive "${targets[@]}"`. Она записывает выбранные файлы в домашний каталог; если diff пуст, пропустите этот шаг. Развёрнутую конфигурацию Umbriel проверьте командой `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
 
 ## Kitty, оболочки и fzf
 
@@ -77,6 +79,14 @@ Chezmoi управляет проверенной базовой конфигу�
 Для Yazi Chezmoi управляет только `yazi/yazi.toml`. Noctalia управляет существующей привязкой темы в `yazi/theme.toml` и генерирует `yazi/flavors/noctalia.yazi/`.
 
 Для Zellij Chezmoi управляет только `zellij/config.kdl`. Noctalia генерирует `zellij/themes/noctalia.kdl`; локальные экспорты сочетаний клавиш, раскладки, скачанные плагины и состояние сеансов остаются вне Chezmoi.
+
+## Управление настройками btop, htop и Fastfetch
+
+Chezmoi управляет проверенными базовыми настройками btop и htop. После намеренных изменений в интерфейсе проверьте `chezmoi diff <цель>`, затем перенесите изменения командой `chezmoi re-add <цель>` и проверьте diff исходников. В качестве цели укажите `~/.config/btop/btop.conf` или `~/.config/htop/htoprc`.
+
+Оставляйте встроенный шаблон btop в Noctalia включённым: он создаёт `btop/themes/noctalia.theme` и не меняет существующую настройку `color_theme = "noctalia"`. Если вы измените или отключите этот шаблон, пересмотрите настройку темы в управляемом файле. Не импортируйте сгенерированные темы и рабочие данные приложений.
+
+Chezmoi управляет основным конфигом Fastfetch независимо от Noctalia: статические цвета не меняются вместе с её темой. Оставляйте community-шаблон Fastfetch в Noctalia отключённым, чтобы его хук не мог менять этот конфиг; не импортируйте `fastfetch/themes/noctalia.jsonc`. Импорт не меняет локальный выбор в GUI и не развёртывает конфиг. Если шаблон Fastfetch включён, владелец должен отключить только его в Noctalia, прежде чем проверять diff и развёртывать управляемый конфиг Fastfetch.
 
 ## Umbriel и генерация тем
 

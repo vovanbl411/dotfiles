@@ -12,6 +12,7 @@ Personal workstation configuration managed with Chezmoi. Edit the source tree, n
 - `luciole/settings.toml`: browser and file chooser preferences.
 - `yazi/yazi.toml`: file manager and preview preferences.
 - `zellij/config.kdl`: keybinding preset, theme selection, and startup behavior.
+- `btop/btop.conf`, `htop/htoprc`, and `fastfetch/config.jsonc`: CLI monitoring and system information preferences.
 - Kitty: `kitty/kitty.conf`.
 - Fish: `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish`, and `fish/functions/{abbrs,cat,ls}.fish`.
 - Bash: `~/.bash_profile` and `~/.bashrc`.
@@ -22,7 +23,7 @@ Umbriel and its portal profile have moved from `umbriel-config` into this reposi
 
 ## Validate and deploy
 
-On a fresh machine install Git, Chezmoi, and Umbriel 1.0.0 with its session launcher. Install Noctalia, the Umbriel and GTK portal backends, GNOME Keyring, Luciole, and `qt6ct` for the configured desktop. Install Yazi and Zellij if you use their configurations. The configured appearance also uses Papirus icons and Inter and Liberation Sans fonts. Full keybinding functionality requires the apps and utilities named in the modules, including Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol`, and `brightnessctl`.
+On a fresh machine install Git, Chezmoi, and Umbriel 1.0.0 with its session launcher. Install Noctalia, the Umbriel and GTK portal backends, GNOME Keyring, Luciole, and `qt6ct` for the configured desktop. Install Yazi and Zellij if you use their configurations. Install btop, htop, and Fastfetch if you use their configurations. The optional Fastfetch Bluetooth status uses BlueZ (`bluetoothctl`). The configured appearance also uses Papirus icons and Inter and Liberation Sans fonts. Full keybinding functionality requires the apps and utilities named in the modules, including Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol`, and `brightnessctl`.
 
 These examples use Bash. On a fresh machine, clone the source without deploying anything. Skip the clone if the canonical checkout already exists.
 
@@ -49,6 +50,7 @@ Validate Umbriel and preview the intended targets before deployment:
 ```bash
 umbriel config validate --json -c "$(chezmoi source-path)/private_dot_config/umbriel/config.toml"
 targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf,luciole/settings.toml,yazi/yazi.toml,zellij/config.kdl,git/ignore}
+         ~/.config/{btop/btop.conf,htop/htoprc,fastfetch/config.jsonc}
          ~/.config/kitty/kitty.conf ~/.config/fish/config.fish
          ~/.config/fish/conf.d/{abbreviations,fzf,zoxide}.fish
          ~/.config/fish/functions/{abbrs,cat,ls}.fish
@@ -58,7 +60,7 @@ chezmoi diff "${targets[@]}"
 
 Umbriel validation should report `"valid": true` with no diagnostics. On a fresh machine, review `outputs.toml` and `window-rules.toml` for hardware-specific modes and monitor assignments. Review the absolute palette path in `qt6ct/qt6ct.conf` if the home path differs. The ASUS NumberPad service and `user-status-led` binding are hardware-specific and require external installation if used.
 
-After reviewing the diff, the owner can deploy those targets with `chezmoi apply --interactive "${targets[@]}"`. This writes the selected files to your home directory; skip it when the diff is empty. Validate the deployed Umbriel configuration with `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
+Before deploying Fastfetch, make sure its Noctalia community template is disabled (see below). After reviewing the diff, the owner can deploy those targets with `chezmoi apply --interactive "${targets[@]}"`. This writes the selected files to your home directory; skip it when the diff is empty. Validate the deployed Umbriel configuration with `umbriel config validate --json -c ~/.config/umbriel/config.toml`.
 
 ## Kitty, shells, and fzf
 
@@ -77,6 +79,14 @@ Chezmoi owns the reviewed Luciole preference baseline. After intentional GUI cha
 Chezmoi manages only `yazi/yazi.toml`. Noctalia owns the existing `yazi/theme.toml` integration and `yazi/flavors/noctalia.yazi/` output.
 
 Chezmoi manages only `zellij/config.kdl`. Noctalia generates `zellij/themes/noctalia.kdl`; local keymap exports, layouts, downloaded plugins, and session state stay outside Chezmoi.
+
+## btop, htop, and Fastfetch ownership
+
+Chezmoi manages the reviewed btop and htop preference baselines. After intentional interactive changes, review `chezmoi diff <target>`, then promote the changes with `chezmoi re-add <target>` and review the source diff. Use `~/.config/btop/btop.conf` or `~/.config/htop/htoprc` as the target.
+
+Keep Noctalia's built-in btop template enabled: it generates `btop/themes/noctalia.theme` and leaves the existing `color_theme = "noctalia"` selector alone. If you change or disable that template, reconsider the managed selector. Do not import generated themes or runtime files.
+
+Chezmoi manages Fastfetch's primary config independently, with static colors that do not follow Noctalia. Keep the Noctalia Fastfetch community template disabled so its hook cannot write that config; do not import `fastfetch/themes/noctalia.jsonc`. The import does not change the local GUI selection or deploy the config. If Fastfetch is enabled there, the owner must disable only that template in Noctalia before previewing and deploying the managed Fastfetch config.
 
 ## Umbriel and theme generation
 
