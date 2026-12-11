@@ -8,7 +8,7 @@ Personal workstation configuration managed with Chezmoi. Edit the source tree, n
 - The Umbriel session's `xdg-desktop-portal/umbriel-portals.conf`: Umbriel and GTK backends, GNOME Keyring for Secret, and Luciole with GTK fallback for FileChooser.
 - Noctalia's declarative `config.toml`, GTK 3/4 and Qt 6 theme consumers, and `environment.d/90-qt.conf` selecting `qt6ct`.
 
-Umbriel and its portal profile have moved from `umbriel-config` into this repository. Do not deploy those paths from the old repository again. Noctalia GUI overrides, Luciole preferences, Kitty, shell, and other application settings are not managed here yet. `codex-config`, `freehand-config`, `tool-updater`, and `asus-user-status-led` remain separate projects.
+Umbriel and its portal profile have moved from `umbriel-config` into this repository. Do not deploy those paths from the old repository again. Noctalia GUI overrides remain app-managed. Luciole preferences, Kitty, shell, and other application settings are not managed here yet. `codex-config`, `freehand-config`, `tool-updater`, and `asus-user-status-led` remain separate projects.
 
 ## Validate and deploy
 
@@ -31,4 +31,12 @@ After reviewing the diff, the owner can deploy those targets with `chezmoi apply
 
 `umbriel/config.toml` includes the sibling modules and `keybinds/` files using relative paths. Alt+Space opens Noctalia Launcher; Super+Space switches the keyboard layout. Optional local `acous_audio` and `acous_audio_16` effects are not managed and are not required.
 
-Umbriel starts Noctalia. The managed Noctalia config enables the built-in templates for Umbriel, GTK, Qt, and other consumers. Let Noctalia generate `umbriel/noctalia.toml` and the other theme outputs after deployment; do not add them to Chezmoi. The Umbriel include is optional, so the base configuration works before generation. Existing Noctalia GUI overrides can affect generation and are not reproduced by this repository.
+Umbriel starts Noctalia. The managed Noctalia config enables the built-in templates for Umbriel, GTK, Qt, and other consumers. Let Noctalia generate `umbriel/noctalia.toml` and the other theme outputs after deployment; do not add them to Chezmoi. The Umbriel include is optional, so the base configuration works before generation.
+
+## Noctalia personalization
+
+`noctalia/config.toml` provides the Noctalia 5.7.0 baseline. Changes made in the GUI are saved to Noctalia's `settings.toml` in its state directory and take precedence. Noctalia also owns histories, caches, downloaded catalogs, materialized plugins, and generated themes.
+
+The baseline enables eleven community templates that generate theme resources without editing primary application configuration. Additional templates that can edit application configs, profiles, or installed resources are not reproduced on a fresh install; existing GUI selections remain untouched. Before adding application configs to Chezmoi, check the enabled template hooks. For example, the built-in Kitty, btop, and cava hooks can edit their main configuration files. Keep the existing GTK imports and the optional Umbriel palette include so their hooks need not add them.
+
+Review the bar, dock, notification, OSD, and lockscreen output names and the lockscreen widget positions on different hardware. Pinned apps need the matching desktop IDs. Wallpapers and mpvpaper videos are external assets; select or assign them locally. Exact media selections are not part of this baseline.
