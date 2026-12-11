@@ -1,0 +1,69 @@
+{
+  "editor.fontSize": 12,
+    "editor.scrollbar.vertical": "hidden",
+    "editor.scrollbar.verticalScrollbarSize": 0,
+    "security.workspace.trust.untrustedFiles": "newWindow",
+    "security.workspace.trust.startupPrompt": "once",
+    "security.workspace.trust.enabled": true,
+    "editor.minimap.side": "left",
+  "editor.fontFamily": "'JetbrainsMono Nerd Font','Maple Mono', monospace",
+    "extensions.autoUpdate": "off",
+    "terminal.external.linuxExec": "kitty",
+    "terminal.explorerKind": "both",
+    "terminal.sourceControlRepositoriesKind": "both",
+    "telemetry.telemetryLevel": "off",
+    "window.customTitleBarVisibility": "auto",
+    "vs-kubernetes": {
+      "vscode-kubernetes.helm-path-linux": "/home/vladimir/.local/state/vs-kubernetes/tools/helm/linux-amd64/helm",
+      "vscode-kubernetes.kubectl-path-linux": "/home/vladimir/.local/state/vs-kubernetes/tools/kubectl/kubectl"
+    },
+    "workbench.startupEditor": "none",
+    "[dockercompose]": {
+      "editor.insertSpaces": true,
+      "editor.tabSize": 2,
+      "editor.autoIndent": "advanced",
+      "editor.quickSuggestions": {
+        "other": true,
+        "comments": false,
+        "strings": true
+      },
+      "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "[github-actions-workflow]": {
+      "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "window.controlsStyle": "hidden",
+    "workbench.iconTheme": "material-icon-theme",
+    "terminal.integrated.profiles.linux": {
+
+      "bash": {
+        "path": "bash",
+        "icon": "terminal-bash"
+      },
+      "zsh": {
+        "path": "zsh"
+      },
+      "fish": {
+        "path": "fish",
+      },
+      "tmux": {
+        "path": "tmux",
+        "icon": "terminal-tmux"
+      },
+      "pwsh": {
+        "path": "pwsh",
+        "icon": "terminal-powershell"
+      }
+    },
+    "chat.viewSessions.orientation": "stacked",
+    "claudeCode.preferredLocation": "panel",
+    "yaml.disableSchemaDetection": [
+      "**/.github/workflows/*.yml",
+      "**/.github/workflows/*.yaml",
+      "**/.gitea/workflows/*.yml",
+      "**/.gitea/workflows/*.yaml",
+      "**/.forgejo/workflows/*.yml",
+      "**/.forgejo/workflows/*.yaml"
+    ],
+    "workbench.colorTheme": "NoctaliaTheme"
+  }

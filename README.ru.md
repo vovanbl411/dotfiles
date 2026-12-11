@@ -13,6 +13,8 @@
 - `yazi/yazi.toml`: настройки файлового менеджера и предпросмотра.
 - `zellij/config.kdl`: набор сочетаний клавиш, выбор темы и поведение при запуске.
 - `btop/btop.conf`, `htop/htoprc` и `fastfetch/config.jsonc`: настройки консольных мониторов и вывода сведений о системе.
+- `zed/settings.json` и `Code/User/settings.json`: настройки редакторов и выбранных интеграций.
+- `git/config`: переносимые настройки Git для delta.
 - Kitty: `kitty/kitty.conf`.
 - Fish: `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish` и `fish/functions/{abbrs,cat,ls}.fish`.
 - Bash: `~/.bash_profile` и `~/.bashrc`.
@@ -51,6 +53,7 @@ chezmoi cd
 umbriel config validate --json -c "$(chezmoi source-path)/private_dot_config/umbriel/config.toml"
 targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf,luciole/settings.toml,yazi/yazi.toml,zellij/config.kdl,git/ignore}
          ~/.config/{btop/btop.conf,htop/htoprc,fastfetch/config.jsonc}
+         ~/.config/{zed/settings.json,Code/User/settings.json,git/config}
          ~/.config/kitty/kitty.conf ~/.config/fish/config.fish
          ~/.config/fish/conf.d/{abbreviations,fzf,zoxide}.fish
          ~/.config/fish/functions/{abbrs,cat,ls}.fish
@@ -87,6 +90,50 @@ Chezmoi управляет проверенными базовыми настр�
 Оставляйте встроенный шаблон btop в Noctalia включённым: он создаёт `btop/themes/noctalia.theme` и не меняет существующую настройку `color_theme = "noctalia"`. Если вы измените или отключите этот шаблон, пересмотрите настройку темы в управляемом файле. Не импортируйте сгенерированные темы и рабочие данные приложений.
 
 Chezmoi управляет основным конфигом Fastfetch независимо от Noctalia: статические цвета не меняются вместе с её темой. Оставляйте community-шаблон Fastfetch в Noctalia отключённым, чтобы его хук не мог менять этот конфиг; не импортируйте `fastfetch/themes/noctalia.jsonc`. Импорт не меняет локальный выбор в GUI и не развёртывает конфиг. Если шаблон Fastfetch включён, владелец должен отключить только его в Noctalia, прежде чем проверять diff и развёртывать управляемый конфиг Fastfetch.
+
+## Настройки редакторов и управление темами
+
+Chezmoi управляет пользовательскими настройками Zed и VS Code, но не расширениями, данными аутентификации, рабочими областями или кэшами. В обоих редакторах используются JetBrains Mono Nerd Font, запасной шрифт Maple Mono и соответствующие расширения Material Icon Theme.
+
+Zed сохраняет темы Ayu с выбором по системному режиму. Noctalia управляет отдельным сгенерированным файлом `zed/themes/noctalia.json`, который не выбран в настройках. Chezmoi управляет декларативными настройками моделей, объявлением `codex-acp` из реестра и параметрами подключения `codebase-memory-mcp`; доступ к учётным записям, установка MCP и его индекс остаются локальными. Команда MCP по-прежнему использует `/home/vladimir/.local/bin/codebase-memory-mcp`: поиск по имени при запуске Zed из рабочего окружения не проверен. На другой машине проверьте этот путь.
+
+VS Code сохраняет `NoctaliaTheme`. Noctalia управляет сгенерированным файлом внутри `noctalia.noctaliatheme` 0.0.5; шаблон рассчитан на эту версию и путь расширения. Для форматирования YAML и настроек панели Claude Code используются `redhat.vscode-yaml` и `anthropic.claude-code`. Расширение Kubernetes сохраняет локальные пути к Helm и kubectl в `/home/vladimir/.local/state/vs-kubernetes/tools/`: автоматический поиск в процессе расширений при запуске из рабочего окружения не проверен. На другой машине проверьте эти пути. Workspace Trust включён: недоверенные рабочие области могут открываться в ограниченном режиме, запрос при запуске показывается один раз, а недоверенные файлы открываются в новом окне.
+
+## Управление настройками Git
+
+Chezmoi управляет `~/.config/git/config`: пейджером delta, навигацией и номерами строк. Для этих настроек установите `delta`. Git читает файл XDG раньше `~/.gitconfig`; второй файл может переопределять первый. Данные автора, подпись, `commit.gpgsign` и настройки помощников аутентификации остаются в `~/.gitconfig` под управлением владельца. Подключать один файл из другого не нужно. Управляемый `git/ignore` не меняется.
+
+Для однократного переноса на существующей рабочей станции просмотрите diff файла XDG, затем разверните только этот файл:
+
+```bash
+chezmoi diff ~/.config/git/config
+chezmoi apply --interactive ~/.config/git/config
+```
+
+Если в `~/.gitconfig` есть три проверенные дублирующие настройки, выполните проверку и очистку. Команды проверяют оба файла и удаляют только эти три локальные записи. После этого действующие значения должны читаться из `~/.config/git/config`: `delta`, `true` и `true`. Если проверка не пройдёт, разберите расхождение перед внесением изменений. На новой машине без дубликатов очистка не нужна.
+
+```bash
+(
+    set -eu
+    xdg="$HOME/.config/git/config"
+    local_config="$HOME/.gitconfig"
+    for entry in core.pager=delta delta.navigate=true delta.line-numbers=true; do
+        key=${entry%%=*}
+        expected=${entry#*=}
+        if [[ $(git config --file "$xdg" --get-all "$key") != "$expected" ||
+              $(git config --file "$local_config" --get-all "$key") != "$expected" ]]; then
+            printf 'Unexpected value or count for %s; stop and review.\n' "$key" >&2
+            exit 1
+        fi
+    done
+    for key in core.pager delta.navigate delta.line-numbers; do
+        git config --file "$local_config" --unset-all "$key"
+        git -C "$HOME" config --show-scope --show-origin --get "$key"
+    done
+)
+```
+
+`~/.config/mimeapps.list` и глобальный файл `~/.config/mise/config.toml` намеренно не управляются Chezmoi. Существующая глобальная настройка `opentofu = "latest"` остаётся локальной; проектные настройки инструментов принадлежат соответствующим проектам.
 
 ## Umbriel и генерация тем
 
