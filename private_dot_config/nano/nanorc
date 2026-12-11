@@ -1,0 +1,32 @@
+# Interface
+set linenumbers
+set indicator
+set minibar
+set constantshow
+set stateflags
+
+# Editing
+set autoindent
+set smarthome
+set softwrap
+set atblanks
+set zap
+set tabsize 4
+set mouse
+
+# Session
+set positionlog
+set locking
+
+# Interface colors
+set minicolor bold,cyan
+set numbercolor grey
+set scrollercolor cyan
+set keycolor cyan
+set functioncolor white
+set selectedcolor black,cyan
+set spotlightcolor black,yellow
+set errorcolor bold,white,red
+
+# Additional syntaxes; /etc/nanorc already loads the system definitions.
+include "~/.config/nano/syntax/*.nanorc"

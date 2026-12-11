@@ -1,0 +1,13 @@
+# Local definition for KDL documents (including Zellij configuration).
+syntax "kdl" "\.kdl$"
+comment "//"
+
+color lightgreen "^[[:blank:]]*[^[:blank:]{}();=/]+"
+color lightcyan "[[:alnum:]_-]+[[:blank:]]*="
+color magenta "(^|[[:blank:]=])(#[[:alpha:]+-]+|true|false|null)\>"
+color green "[-+]?\<([0-9][0-9_]*(\.[0-9_]+)?([Ee][-+]?[0-9_]+)?|0(x[[:xdigit:]_]+|o[0-7_]+|b[01_]+))\>"
+color lightred "[{}();=]"
+color lightyellow ""([^"\]|\\.)*"" "r?#+".*"#+"
+color yellow start="\"\"\"" end="\"\"\""
+color cyan "(^|[[:blank:]])//.*$" "/-"
+color cyan start="/\*" end="\*/"

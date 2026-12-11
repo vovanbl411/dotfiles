@@ -8,13 +8,13 @@
 
 ## Управляемая конфигурация
 
-Под управлением Chezmoi находятся 42 файла:
+Под управлением Chezmoi находится 51 файл:
 
 - Umbriel: `umbriel/config.toml` и подключаемые по относительным путям модули запуска и окружения сеанса, ввода, мониторов, раскладки, оформления, анимаций, правил окон и сочетаний клавиш. `xdg-desktop-portal/umbriel-portals.conf` выбирает Umbriel и GTK по умолчанию, GNOME Keyring для Secret и Luciole с резервным GTK для FileChooser.
 - Темы рабочего стола: `noctalia/config.toml`, настройки потребителей тем GTK 3/4 и Qt 6, а также `environment.d/90-qt.conf`, который выбирает `qt6ct`.
 - Приложения: `luciole/settings.toml`, `yazi/yazi.toml`, `zellij/config.kdl`, `btop/btop.conf`, `htop/htoprc` и `fastfetch/config.jsonc`.
 - Терминал и оболочки: `kitty/kitty.conf`, `fish/config.fish`, `fish/conf.d/{abbreviations,fzf,zoxide}.fish`, `fish/functions/{abbrs,cat,ls}.fish`, `~/.bash_profile`, `~/.bashrc` и `~/.local/bin/fzf-preview`.
-- Редакторы и Git: `zed/settings.json`, `Code/User/settings.json`, `git/config` (пейджер delta, навигация и номера строк) и `git/ignore` (исключает `**/.claude/settings.local.json`).
+- Редакторы и Git: `zed/settings.json`, `Code/User/settings.json`, `nano/nanorc` и `nano/syntax/*.nanorc`, `git/config` (пейджер delta, навигация и номера строк) и `git/ignore` (исключает `**/.claude/settings.local.json`).
 
 Если путь не начинается с `~/`, он указан относительно `~/.config/`.
 
@@ -22,7 +22,7 @@
 
 - **Базовые компоненты и рабочий стол:** Git, Chezmoi и Bash; Umbriel 1.0.0 с программой запуска сеанса; Noctalia 5.7.0; бэкенды портала Umbriel и GTK, GNOME Keyring, Luciole и `qt6ct`. Для оформления используются значки Papirus и шрифты Inter и Liberation Sans. Сочетания клавиш Umbriel используют Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol` и `brightnessctl`.
 - **Терминал и консольные утилиты:** Kitty с `kitten` и шрифтом Noto Sans Mono, Fish, fzf, zoxide, `bat` и `lsd`. Помощник предпросмотра использует `/bin/sh`, `file`, `awk`, `rsvg-convert`, `bsdtar` и FFmpeg с поддержкой PNG; графику выводит Kitty через `icat`. Интеграции оболочек используют mise и `gpg-connect-agent` при наличии. Для некоторых сокращений нужны утилиты Gentoo/Portage с `doas`, systemd или `delta`. При необходимости установите Yazi, Zellij, btop, htop и Fastfetch; необязательный модуль Bluetooth в Fastfetch использует BlueZ (`bluetoothctl`). Для пейджера Git нужен `delta`.
-- **Редакторы:** Zed и VS Code используют JetBrains Mono Nerd Font, запасной шрифт Maple Mono и соответствующие расширения Material Icon Theme. В VS Code используются `redhat.vscode-yaml`, `anthropic.claude-code`, расширение Kubernetes с Helm и kubectl, а также `noctalia.noctaliatheme` **0.0.5** для настроенной интеграции темы.
+- **Редакторы:** GNU nano 9.3 для управляемого `nanorc`. Zed и VS Code используют JetBrains Mono Nerd Font, запасной шрифт Maple Mono и соответствующие расширения Material Icon Theme. В VS Code используются `redhat.vscode-yaml`, `anthropic.claude-code`, расширение Kubernetes с Helm и kubectl, а также `noctalia.noctaliatheme` **0.0.5** для настроенной интеграции темы.
 
 ## Установка и развёртывание
 
@@ -65,6 +65,16 @@ umbriel config validate --json -c ~/.config/umbriel/config.toml
 - **VS Code:** Workspace Trust включён: недоверенные рабочие области могут открываться в ограниченном режиме, запрос при запуске показывается один раз, недоверенные файлы открываются в новом окне. В VS Code выбрана тема `NoctaliaTheme`; Noctalia записывает файл темы в каталог указанной версии расширения. Расширение Kubernetes использует явные локальные пути в `/home/vladimir/.local/state/vs-kubernetes/tools/`. На другой машине проверьте пути к исполняемым файлам, которые используют интеграции обоих редакторов; не рассчитывайте, что процессы, запущенные из рабочего окружения, найдут их по имени.
 - **Git и локальные данные:** Git читает `~/.config/git/config` раньше `~/.gitconfig`, который может переопределить эти настройки. Храните данные автора, настройки подписи (включая `commit.gpgsign`) и помощников аутентификации в локальном `~/.gitconfig`; подключать один файл из другого не нужно. Учётные данные, расширения редакторов, кэши, истории, рабочие данные приложений и данные рабочих областей не управляются Chezmoi. MIME-ассоциации (`~/.config/mimeapps.list`) и глобальные настройки mise (`~/.config/mise/config.toml`, включая локальный выбор `opentofu`) намеренно остаются вне управления; настройки инструментов проектов хранятся в соответствующих проектах.
 - **Отдельные проекты:** `codex-config`, `freehand-config`, `tool-updater` и `asus-user-status-led` остаются независимыми. Системная конфигурация, сборка пакетов, оверлеи и инфраструктура не входят в область этого репозитория.
+
+### GNU nano
+
+Nano сначала читает системный `nanorc`. Среди пользовательских настроек приоритет над `~/.config/nano/nanorc` может получить `~/.nanorc` или другой файл по пути `$XDG_CONFIG_HOME/nano/nanorc`. Управляемый файл не меняет `/etc/nanorc` и его подключения синтаксисов, использует цвета терминальной палитры Kitty/Noctalia и не переназначает клавиши. Позиции курсора и файлы блокировок создаёт nano; Chezmoi ими не управляет.
+
+Локальное подключение дополняет установленные определения Gentoo подсветкой TOML (`.toml`), Fish (`.fish` и строки `#!` для Fish), HCL/Terraform/OpenTofu (`.hcl`, `.tf`, `.tfvars`, `.tofu`, `.tofuvars`), INI (включая `.ini`, `.cfg`, `.desktop`), юнитов systemd и их дополнений `.conf`, Dockerfile/Containerfile, конфигурации Git (например, `.gitconfig`, `.gitmodules`, `.git/config` и `~/.config/git/config`) и KDL (`.kdl`). JSON-варианты файлов Terraform сохраняют системную подсветку JSON. На другой машине проверьте, какие определения уже подключены системной конфигурацией, прежде чем добавлять те же синтаксисы локально.
+
+Определения для TOML, Fish, HCL, INI, Dockerfile и конфигурации Git адаптированы из [scopatz/nanorc на ревизии `1aa64a8`](https://github.com/scopatz/nanorc/tree/1aa64a86cf4c750e4d4788ef1a19d7a71ab641dd). В файле TOML сохранено уведомление MIT; остальные пять распространяются по GPL-3.0-or-later (см. [текст GPL](LICENSES/GPL-3.0.txt)). Правила для systemd и KDL написаны для этого репозитория. Эти определения предназначены для подсветки, а не для проверки формата.
+
+Команда `chezmoi diff --recursive ~/.config/nano` показывает только управляемые файлы nano, не развёртывая их. После развёртывания `nano --listsyntaxes` должен показать дополнительные и системные синтаксисы, в том числе `ebuild` и `/etc/portage` на этой рабочей станции Gentoo.
 
 ## Сопровождение
 

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Original author: John Boero
+# Copyright (C) 2014+ Anthony Scopatz et al.
+# Adapted from https://raw.githubusercontent.com/scopatz/nanorc/1aa64a86cf4c750e4d4788ef1a19d7a71ab641dd/hcl.nanorc
+
+syntax "hcl" "\.(hcl|tf|tfvars|tofu|tofuvars)$"
+comment "#"
+
+color green "\<(true|false|null)\>" "-?\<[0-9]+(\.[0-9]+)?([Ee][-+]?[0-9]+)?\>"
+color lightblue "^[[:blank:]]*[[:alpha:]_][[:alnum:]_-]*[[:blank:]]*="
+color lightgreen "^[[:blank:]]*(check|data|ephemeral|import|locals|module|moved|output|provider|removed|resource|terraform|variable)\>"
+color lightred "[][{},]"
+color lightyellow ""([^"\]|\\.)*""
+color cyan "(^|[[:blank:]])(//|#).*$"
+color cyan start="/\*" end="\*/"

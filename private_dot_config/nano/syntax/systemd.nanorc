@@ -1,0 +1,9 @@
+# Local definition for systemd units and their drop-ins.
+syntax "systemd" "\.(automount|device|mount|path|scope|service|slice|socket|swap|target|timer)$" "(^|/)([^/]+\.)?(automount|device|mount|path|scope|service|slice|socket|swap|target|timer)\.d/[^/]+\.conf$"
+comment "#"
+
+color lightmagenta "^[[:blank:]]*\[[^][]+\]"
+color lightcyan "^[[:blank:]]*[[:alpha:]][[:alnum:]]*[[:blank:]]*="
+icolor green "\<(yes|no|true|false|on|off)\>"
+color lightyellow ""([^"\]|\\.)*"" "'[^']*'"
+color cyan "^[[:blank:]]*[#;].*$"
