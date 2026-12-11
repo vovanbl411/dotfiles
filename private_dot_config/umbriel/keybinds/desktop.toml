@@ -1,0 +1,33 @@
+[keybinds]
+
+# Панели Noctalia, настройки оболочки и блокировка сеанса через её команды.
+"Mod+M" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Alt+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+N" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Ctrl+Alt+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+
+# Громкость, медиаклавиши и яркость экрана. Команды с allow_when_locked
+# доступны на экране блокировки.
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"Mod+P" = { action = "spawn pavucontrol", repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl --class=backlight set +10%", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl --class=backlight set 10%-", allow_when_locked = true }
+"XF86Display" = { action = "spawn ~/.local/bin/user-status-led cycle", repeat = false }
+
+# Print запускает выбор области в Noctalia, Ctrl+Print делает снимок экрана.
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+"Mod+Alt+Equal" = "zoom-in"
+"Mod+Alt+Minus" = "zoom-out"
+"Mod+Alt+0" = { action = "zoom-reset", repeat = false }

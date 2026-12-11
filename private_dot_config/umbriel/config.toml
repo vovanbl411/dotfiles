@@ -1,0 +1,29 @@
+# Главный файл конфигурации Umbriel.
+# Пути отсчитываются от файла с include. Модули читаются в указанном порядке,
+# затем применяются необязательные файлы и значения главного файла.
+# Таблицы объединяются по ключам, списки правил дополняются.
+# Проверка всей конфигурации `umbriel config validate -c ./config.toml`.
+
+[include]
+files = [
+    "core.toml",
+    "input.toml",
+    "outputs.toml",
+    "layout.toml",
+    "appearance.toml",
+    "animations.toml",
+    "window-rules.toml",
+    "keybinds/general.toml",
+    "keybinds/windows.toml",
+    "keybinds/workspaces.toml",
+    "keybinds/desktop.toml",
+]
+
+# Если noctalia.toml существует, его цвета перекрывают одноимённые цвета модулей,
+# а правило оформления scratchpad добавляется в конец списка правил окон.
+[include.optional]
+files = [
+    "effects/acous_audio/effect.toml",
+    "effects/acous_audio_16/effect.toml",
+    "noctalia.toml",
+]

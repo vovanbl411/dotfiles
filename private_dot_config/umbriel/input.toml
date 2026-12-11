@@ -1,0 +1,63 @@
+# Раскладка клавиатуры, мышь, тачпад и поведение фокуса.
+
+[input]
+# Приложения X11 запрашивают разрешение на захват ввода.
+x11_input_allow = false
+
+tiled_edge_resize = true
+
+[input.keyboard]
+# Раскладки XKB. Правый Alt используется как Compose.
+layout = "us,ru"
+options = "compose:ralt"
+# NumLock задаётся для первой клавиатуры. Выбранная раскладка общая для сеанса.
+numlock_toggle = true
+track_layout = "global"
+
+[input.touchpad]
+# Касание работает как щелчок. При наборе текста и подключённой
+# внешней мыши применяются отдельные ограничения ввода с тачпада.
+tap = true
+disable_while_typing = true
+disable_on_external_mouse = true
+
+# Свайп вдоль оси рабочих пространств переключает их, поперёк оси прокручивает ленту.
+[input.touchpad.gestures.three_finger]
+up = "workspaces"
+down = "workspaces"
+left = "workspaces"
+right = "workspaces"
+
+# Свайп вверх открывает обзор пространств, вниз — обзор окон.
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+left = "none"
+right = "none"
+
+[input.mouse]
+# Профиль flat сохраняет постоянный коэффициент независимо от скорости движения.
+accel_profile = "flat"
+# Множитель прокрутки в приложениях. Диапазон от 0.1 до 10.0.
+scroll_factor = 1.5
+
+[input.focus]
+# sloppy переводит фокус при наведении. Само наведение не поднимает окно.
+follows_mouse = "sloppy"
+hover_raises = false
+# Наведение может дать окну фокус, если для его показа достаточно прокрутить
+# ленту максимум на 1% видимой области вдоль оси прокрутки.
+follows_mouse_max_scroll = 0.01
+# Поднимать окно при восстановлении фокуса, например при смене рабочего пространства.
+refocus_raises = true
+
+[input.cursor]
+# Тема Xcursor и размер в логических пикселях.
+theme = "Adwaita"
+size = 24
+# Скрывать курсор после 5 секунд простоя. При 0 скрытие по таймеру отключено.
+hide_timeout_ms = 5000
+# Переносить курсор при смене фокуса с клавиатуры. Для новых окон
+# действует отдельный warp_on_open.
+follows_focus = true
+warp_on_open = false

@@ -1,0 +1,21 @@
+[keybinds]
+
+# Памятка, следующая раскладка XKB, запуск приложений и закрытие окна.
+# repeat = false выполняет действие один раз за нажатие.
+"Mod+Shift+Slash" = "cheatsheet-open"
+"Mod+Space" = { action = "keyboard-layout-next", repeat = false }
+"Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+Shift+C" = { action = "spawn qalculate-gtk", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+
+# Обзор и управление перехватом сочетаний.
+# Mod+Escape работает и при перехвате сочетаний, чтобы его можно было снять.
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Завершение сеанса и выключение экранов.
+"Mod+Shift+E" = { action = "session-quit", repeat = false }
+"Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }

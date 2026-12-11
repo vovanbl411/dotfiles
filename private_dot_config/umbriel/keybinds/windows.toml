@@ -1,0 +1,73 @@
+[keybinds]
+
+# H/J/K/L и стрелки меняют фокус. С Ctrl горизонтальные команды
+# перемещают колонку, а вертикальные — окно. Home/End работают с краями ленты.
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+L" = "column-move-right"
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# Перебор долей из layout.extent_presets и изменение размера шагом 0.1.
+# В горизонтальной ленте основная ось задаёт ширину, поперечная — высоту.
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-secondary-extent"
+# Установить долю по поперечной оси в 0.5.
+"Mod+Ctrl+R" = "window-set-secondary-extent 0.5"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+# Максимизация в раскладке, полноэкранный режим и максимизация до краёв
+# доступной области без зазоров, struts и рамок.
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+Ctrl+F" = "window-toggle-maximize-to-edges"
+"Mod+A" = "column-center"
+# Перенос между колонками и группировка окон во вкладки.
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# Alt+Tab открывает переключатель Noctalia. Alt+grave использует
+# встроенный переход Umbriel к следующему или предыдущему окну.
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+# "Alt+Shift+Tab" = "window-focus-previous"
+"Alt+grave" = "window-focus-next"
+"Alt+Shift+grave" = "window-focus-previous"
+
+# Показать или скрыть именованные scratchpad из core.toml.
+"Mod+Grave" = "scratchpad-toggle terminal"
+"Mod+Shift+B" = "scratchpad-toggle monitor"
+
+# Переместить активное окно в scratchpad или вернуть обратно.
+"Mod+Shift+Grave" = "window-toggle-scratchpad terminal"
+
+# Показать следующее окно scratchpad или скрыть текущее.
+"Mod+Ctrl+Grave" = "scratchpad-window-cycle terminal"
+
+# Закрепить активное окно, в том числе из scratchpad.
+"Mod+Ctrl+P" = "window-toggle-pinned"
+
+# Запустить Kitty сразу в плавающем режиме.
+"Mod+Shift+T" = { action = "spawn-floating kitty", repeat = false }

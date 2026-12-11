@@ -1,0 +1,67 @@
+# Рамки, скругления, размытие и базовые цвета интерфейса.
+# Палитра Noctalia подключается отдельно из noctalia.toml.
+
+[appearance]
+# Просить приложения оставить оформление окон композитору.
+prefer_no_csd = true
+# Внутренняя и внешняя рамки измеряются в логических пикселях
+# и занимают место в раскладке. Нулевая ширина убирает рамку.
+border_width = 2
+outer_border_width = 0
+# Радиус скругления окна вместе с рамкой. При 0 углы прямые.
+corner_radius = 10
+# Полноэкранное окно рисуется поверх подложки без учёта opacity из правил.
+opaque_fullscreen = true
+
+# Вкладки располагаются вдоль верхнего края группы.
+[appearance.tab_bar]
+position = "top"
+corner_radius = 4
+
+# Заголовок центрируется и при необходимости сдвигается, освобождая место кнопкам.
+[appearance.title_bar]
+title_align = "center"
+# Не отображать кнопки управления окнами.
+buttons = []
+# Оформление кнопок закрытия в Overview.
+button_size = 22
+button_corner_radius = 11
+button_glyph = "always"
+button_glyph_size = 12
+button_glyph_stroke = 2.0
+button_background = true
+
+[appearance.blur]
+# Общий выключатель размытия, включая запросы приложений.
+enabled = true
+# По умолчанию клиент может задать собственную область через ext_background_effect_v1.
+# Отдельные правила окон могут игнорировать такие запросы.
+client_requests = true
+# Оптимизированное размытие берёт фон из общего кеша размытых обоев на выходе.
+# При optimized = false размытие берётся из живой сцены за поверхностью
+# и требует работы GPU при её изменении. Для всплывающих меню используется живая сцена в обоих режимах.
+optimized = true
+# Число проходов от 0 до 8, радиус от 0 до 100.
+passes = 2
+radius = 2
+# Шум от 0.0 до 1.0 и множитель насыщенности от 0.0 до 2.0.
+noise = 0.02
+saturation = 1.5
+
+# Базовые цвета в формате #RRGGBBAA. При наличии noctalia.toml
+# одноимённые значения берутся из его палитры.
+[colors.border]
+focused = "#e6b450ff"
+unfocused = "#0b0e14ff"
+outer = "#0b0e14ff"
+
+
+[colors.tab_bar]
+active = "#e6b450ff"
+active_text = "#0b0e14ff"
+background = "#76530eff"
+text = "#0b0e14ff"
+active_unfocused = "#76530eff"
+active_unfocused_text = "#0b0e14ff"
+urgent = "#d95757ff"
+urgent_text = "#0b0e14ff"

@@ -1,0 +1,47 @@
+# Анимации окон, рабочих пространств и интерфейса.
+
+[animation]
+enabled = true
+
+# Открытие и закрытие используют slide. Для easeout время задано в миллисекундах.
+[animation.windows_in]
+style = "slide"
+duration_ms = 400
+curve = "easeout"
+
+[animation.windows_out]
+style = "slide"
+duration_ms = 180
+curve = "easeout"
+
+# У пружин запись spring:<damping>,<stiffness>. Длительность вычисляется
+# из кривой. Затухание меньше 1 даёт выход за цель, жёсткость ускоряет установление.
+[animation.workspaces]
+curve = "spring:0.8,523"
+
+[animation.windows_move]
+curve = "spring:0.75,300"
+
+[animation.overview]
+curve = "spring:0.85,800"
+
+[animation.border]
+curve = "spring:0.75,923"
+
+# Чёрный слой с непрозрачностью от 0.0 до 1.0 затемняет содержимое
+# окна вне фокуса. Прозрачность окна, рамки и заголовки остаются прежними.
+[animation.dim_unfocused]
+enabled = true
+dim = 0.10
+
+
+# При сворачивании плавающее окно уменьшается к нижнему центру доступной
+# области и исчезает. При восстановлении движение проигрывается обратно.
+[animation.windows_minimize]
+enabled = true
+curve = "spring:1,1200"
+scale = 0.5
+
+[effects]
+# border = "acous_audio_16"
+# border_unfocused = false

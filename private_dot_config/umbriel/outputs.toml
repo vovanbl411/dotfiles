@@ -1,0 +1,42 @@
+# Режимы, масштаб и расположение физических экранов.
+# Выход выбирается по имени разъёма или по описанию монитора.
+# При совпадении обоих вариантов приоритет у описания монитора.
+# mode задаётся как ШИРИНАxВЫСОТА с необязательным @ГЦ.
+# position — координаты левого верхнего угла с учётом scale и transform.
+# hdr = "auto" включает HDR на поддерживаемом выходе для полноэкранного
+# содержимого с подходящими HDR-метаданными.
+
+[output."eDP-1"]
+mode = "1920x1080"
+scale = 1.0
+position = [-1920, 360]
+hdr = "auto"
+
+[output."Xiaomi Corporation Mi Monitor 6305910036899"]
+mode = "2560x1440@100"
+scale = 1.0
+position = [0, 0]
+hdr = "auto"
+
+[output."LG Electronics 22MP55 402NDKD6R805"]
+mode = "1920x1080"
+scale = 1.0
+# Поворот экрана меняет его логическую геометрию.
+transform = "90"
+position = [2560, 0]
+hdr = "auto"
+
+[output."Invalid Vendor Codename - RTK 0x2560 0x01010100"]
+mode = "2560x1600"
+# Допустимый масштаб от 0.25 до 4.0. Здесь 2560×1600 дают 2048×1280
+# логических пикселей.
+scale = 1.25
+position = [256, 1440]
+hdr = "auto"
+
+# Для этих двух выходов Dwindle задаёт раскладку по умолчанию вместо Scrolling.
+[output."Invalid Vendor Codename - RTK 0x2560 0x01010100".layout]
+mode = "dwindle"
+
+[output."LG Electronics 22MP55 402NDKD6R805".layout]
+mode = "dwindle"

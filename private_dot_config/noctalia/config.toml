@@ -1,5 +1,5 @@
-# Noctalia v5.0.0-beta.9 — базовый профиль ASUS ExpertBook B5402.
-# Этот файл рассчитан на Niri, NetworkManager+iwd и PipeWire+WirePlumber.
+# Noctalia — базовый профиль ASUS ExpertBook B5402.
+# Профиль для Umbriel, NetworkManager+iwd и PipeWire+WirePlumber.
 # Runtime-state из ~/.local/state/noctalia/ намеренно не хранится рядом с ним.
 
 [shell]
@@ -8,12 +8,10 @@ time_format                         = "{:%H:%M}"
 offline_mode                        = false
 telemetry_enabled                   = false
 polkit_agent                        = false
-niri_overview_type_to_launch_enabled = false
 clipboard_enabled                   = true
 clipboard_history_max_entries       = 100
 clipboard_keep_from_closed_apps     = false
 
-# Не применять шаблоны приложений и community-каталоги без отдельного решения.
 [theme]
 mode            = "dark"
 source          = "builtin"
@@ -21,7 +19,8 @@ builtin         = "Ayu"
 pure_black_dark = false
 
 [theme.templates]
-enable_builtin_templates   = false
+enable_builtin_templates   = true
+builtin_ids                = ["btop", "cava", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "qt", "umbriel"]
 enable_community_templates = false
 
 [wallpaper]
@@ -39,7 +38,6 @@ interval_seconds = 300
 order            = "alphabetical"
 recursive        = true
 
-# Niri помещает этот слой в backdrop overview через отдельное layer-rule.
 [backdrop]
 enabled        = true
 blur_intensity = 0.4

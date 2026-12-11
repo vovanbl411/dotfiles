@@ -1,0 +1,132 @@
+# Все подходящие правила участвуют в настройке окна или слоя.
+# Если несколько правил задают один параметр, действует последнее значение.
+# Разные поля match должны совпасть одновременно, а в списке шаблонов
+# одного поля достаточно совпадения с любым из них.
+
+# Firefox в первые 60 секунд сеанса открывается развёрнутым на Xiaomi.
+[[window_rule]]
+match.at_startup = true
+match.app_id = "^firefox$"
+default_output = "Xiaomi Corporation Mi Monitor 6305910036899"
+default_maximize = true
+
+# Системные мониторы открываются развёрнутыми на LG.
+[[window_rule]]
+match.app_id = ["^btop-sys$", "^nvtop-sys$"]
+default_output = "LG Electronics 22MP55 402NDKD6R805"
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "[Kk][Ee][Ee][Pp][Aa][Ss][Ss][Xx][Cc]"
+default_output = "LG Electronics 22MP55 402NDKD6R805"
+default_maximize = true
+# Umbriel поддерживает block_capture для окон. Для KeePassXC защита
+# от снимков и записи экрана здесь не включена.
+
+[[window_rule]]
+match.app_id = ["^vesktop$", "^org[.]telegram[.]desktop$"]
+default_output = "Invalid Vendor Codename - RTK 0x2560 0x01010100"
+
+[[window_rule]]
+match.app_id = "^spotify$"
+default_output = "eDP-1"
+
+# Gamescope также получает прямые углы. Для игр, видео, OBS, окон
+# с YouTube в заголовке и терминалов отключены обычное размытие окон
+# и клиентские запросы, которые могли бы его включить.
+[[window_rule]]
+match.app_id = "^gamescope.*"
+corner_radius = 0
+blur = false
+blur_client_requests = false
+
+[[window_rule]]
+match.app_id = ["^gamescope.*", "^steam_app_.*", "^mpv$", "^obs.*", "^com[.]obsproject[.]Studio$"]
+blur = false
+blur_client_requests = false
+
+[[window_rule]]
+match.title = ".*YouTube.*"
+blur = false
+blur_client_requests = false
+
+[[window_rule]]
+match.app_id = ["^kitty$", "^btop-sys$", "^nvtop-sys$", "^Alacritty$", "^alacritty$", "^org[.]wezfurlong[.]wezterm$", "^wezterm$"]
+blur = false
+blur_client_requests = false
+
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]"
+corner_radius = 12
+
+[[window_rule]]
+match.app_id = "^polkit-gnome-authentication-agent-1$"
+opacity = 0.85
+
+# Утилиты и диалоги открываются плавающими. Доли ширины и высоты
+# отсчитываются от доступной области монитора.
+[[window_rule]]
+match.app_id = ["^org[.]pulseaudio[.]pavucontrol$", "^nm-connection-editor$", "^blueman-manager$", "^qalculate-gtk$", "^xdg-desktop-portal-gnome$", "^polkit-gnome-authentication-agent-1$", "^mpv$", "^gcr-prompter$"]
+default_floating = true
+default_floating_size = { width = 0.5, height = 0.5 }
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size = { width = 0.5, height = 0.5 }
+opacity = 0.95
+
+[[window_rule]]
+match.app_id = ["^org[.]gnome[.]Nautilus$", "^thunar$", "^pcmanfm$"]
+default_floating = true
+default_floating_size = { width = 0.6 }
+
+[[window_rule]]
+match.title = "^Picture-in-Picture$"
+default_floating = true
+default_floating_size = { width = 0.5, height = 0.5 }
+
+[[window_rule]]
+match.app_id = "^qimgv$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^zoom$"
+default_floating = true
+
+[[window_rule]]
+match.title = "^zoom$"
+default_floating = true
+
+# Уведомления Steam размещаются внизу справа и не забирают фокус при открытии.
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^notificationtoasts_[0-9]+_desktop$"
+default_position = { x = 10, y = 10, anchor = "bottom_right" }
+default_focused = false
+
+# Начальный размер окна Noctalia задан в логических пикселях.
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+# Переключатель окон Noctalia имеет собственное правило размытия.
+[[layer_rule]]
+match.namespace = '^noctalia-window-switcher$'
+blur = true
+blur_popups = true
+
+# Панели, уведомления и другие перечисленные слои размывают фон, включая фон всплывающих меню.
+# Порог 0.1 исключает размытие под пикселями с меньшей непрозрачностью.
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$'
+blur = true
+blur_popups = true
+blur_ignore_alpha = 0.1
+
+# Уведомления исключаются из захвата экрана с сохранением правил размытия.
+[[layer_rule]]
+match.namespace = "^noctalia-notification$"
+block_capture = true
