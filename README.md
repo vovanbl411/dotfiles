@@ -1,6 +1,8 @@
 # Dotfiles
 
-Personal workstation configuration managed with Chezmoi. Edit the source tree, not the deployed files. On this workstation `chezmoi source-path` points to `~/.local/share/chezmoi`; `private_dot_config/` maps to `~/.config/`.
+English · [Русский](README.ru.md)
+
+Personal workstation configuration managed with Chezmoi. Edit the source tree, not the deployed files. The canonical checkout is `~/myGit-repositories/dotfiles`; `private_dot_config/` maps to `~/.config/`.
 
 ## Managed configuration
 
@@ -14,10 +16,29 @@ Umbriel and its portal profile have moved from `umbriel-config` into this reposi
 
 On a fresh machine install Git, Chezmoi, and Umbriel 1.0.0 with its session launcher. Install Noctalia, the Umbriel and GTK portal backends, GNOME Keyring, Luciole, and `qt6ct` for the configured desktop. The configured appearance also uses Papirus icons and Inter and Liberation Sans fonts. Full keybinding functionality requires the apps and utilities named in the modules, including Kitty, Firefox, Qalculate GTK, btop, `wpctl`, `playerctl`, `pavucontrol`, and `brightnessctl`.
 
-Initialize the source without applying it, then validate Umbriel and preview the intended targets. Skip `init` when this source is already set up. These examples use Bash.
+These examples use Bash. On a fresh machine, clone the source without deploying anything. Skip the clone if the canonical checkout already exists.
 
 ```bash
-chezmoi init https://github.com/vovanbl411/dotfiles.git
+mkdir -p "$HOME/myGit-repositories"
+git clone https://github.com/vovanbl411/dotfiles.git "$HOME/myGit-repositories/dotfiles"
+```
+
+In the local Chezmoi configuration (`~/.config/chezmoi/chezmoi.toml` by default), set the top-level `sourceDir` to the absolute checkout path for your user, preserving any other settings:
+
+```toml
+sourceDir = "/home/YOUR_USER/myGit-repositories/dotfiles"
+```
+
+Verify the source and open it with native Chezmoi commands; no source argument is needed. Use `exit` to leave the shell started by `chezmoi cd`.
+
+```bash
+chezmoi source-path
+chezmoi cd
+```
+
+Validate Umbriel and preview the intended targets before deployment:
+
+```bash
 umbriel config validate --json -c "$(chezmoi source-path)/private_dot_config/umbriel/config.toml"
 targets=(~/.config/{umbriel,xdg-desktop-portal/umbriel-portals.conf,noctalia/config.toml,gtk-3.0,gtk-4.0,qt6ct,environment.d/90-qt.conf})
 chezmoi diff "${targets[@]}"
